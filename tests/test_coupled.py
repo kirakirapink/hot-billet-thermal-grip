@@ -29,5 +29,22 @@ class CoupledTests(unittest.TestCase):
         self.assertNotEqual(normal["final_min_grip_n"], frozen["final_min_grip_n"])
 
 
+    def test_observer_reads_unmodified_solver_states(self):
+        cfg = ThermalConfig()
+        seen = []
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            baseline = run(2, cfg, folder, "ordinary", 10)
+            replay = run(2, cfg, folder, "replay", 10, sample_s=.1,
+                         on_sample=lambda _, s: seen.append(s))
+        self.assertEqual(baseline["mean_c"], replay["mean_c"])
+        self.assertEqual(baseline["mean_shrink_um"], replay["mean_shrink_um"])
+        self.assertEqual(seen[0].heat_w, (0.0, 0.0))
+        self.assertEqual(seen[0].mean_c, cfg.initial_c)
+        self.assertGreater(seen[-1].heat_w[0], 0)
+        self.assertLess(seen[-1].surface_c[0], seen[-1].center_c)
+        self.assertGreater(seen[-1].jaw_c[0], cfg.ambient_c)
+
+
 if __name__ == "__main__":
     unittest.main()

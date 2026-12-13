@@ -22,7 +22,8 @@ CASES = {
 }
 
 
-def run(seconds, cfg, out, case, stride, view=False, geometric_feedback=True):
+def run(seconds, cfg, out, case, stride, view=False, geometric_feedback=True,
+        on_sample=None, sample_s=0.05):
     if cfg.area_m2 > PAD_AREA_M2:
         raise ValueError("effective contact area exceeds the jaw pad area")
     if geometric_feedback and max(cfg.ambient_c, cfg.jaw_start_c) > cfg.initial_c:
@@ -34,7 +35,7 @@ def run(seconds, cfg, out, case, stride, view=False, geometric_feedback=True):
     n = round(seconds / rig.dt)
     if n < 1:
         raise ValueError("duration shorter than the mechanical step")
-    trace_every = max(1, round(0.05 / rig.dt))
+    trace_every = max(1, round(sample_s / rig.dt))
     rows = []
     energy_in_jaws = [0.0, 0.0]
     max_error = 0.0
@@ -49,6 +50,8 @@ def run(seconds, cfg, out, case, stride, view=False, geometric_feedback=True):
     previous = time.monotonic()
     finished = False
     try:
+        if on_sample:
+            on_sample(rig, s)
         for i in range(n):
             if viewer and not viewer.is_running():
                 break
@@ -79,6 +82,8 @@ def run(seconds, cfg, out, case, stride, view=False, geometric_feedback=True):
                                  jaw_left_c=s.jaw_c[0], jaw_right_c=s.jaw_c[1],
                                  r_left_k_w=s.resistance_k_w[0], r_right_k_w=s.resistance_k_w[1],
                                  q_left_w=s.heat_w[0], q_right_w=s.heat_w[1]))
+                if on_sample and (k % trace_every == 0 or k == n):
+                    on_sample(rig, s)
             if viewer and (k % 15 == 0):
                 viewer.sync()
                 deadline = previous + rig.dt * 15

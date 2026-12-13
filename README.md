@@ -41,3 +41,16 @@ Linuxの画面付き環境では `python` で同じコマンドを使えます�
 - [Newton VBD公式資料](https://newton-physics.github.io/newton/latest/solvers/vbd.html)
 
 [30秒のシミュレーション結果](docs/results.md) ・ [ソルバー選定メモ](docs/solver-notes.md)
+
+### 計算した温度を動画で確認
+
+![温度バー付きの30秒後の断面と3D把持モデル](results/billet-thermal.png)
+
+```sh
+python -m pip install -r requirements-plot.txt
+MUJOCO_GL=egl python render_thermal.py --seconds 30 --output runs/billet-thermal.mp4
+```
+
+上はEGL対応のヘッドレスLinux向け。FFmpegが必要です。生成物はMP4と同名の最終フレームPNG、時刻付きの温度・熱流CSVです。作図は `simulate.py` の連成計算を読み出すだけで、描画用の温度曲線を作っていません。
+
+左の3Dはビレットの体積平均温度、右は爪間方向の接触帯と周辺の温度（2列の計算モデル）を、同じ固定の°Cスケールで表示します。爪はそれぞれモデル内の代表温度。局所の3次元温度場ではなく、灰色の輪郭や離れて見える隙間も寸法測定には使えません。`--case open_thermal` では同じ把持動作で接触熱伝達だけを止め、爪への熱移動が0になることを確認できます。これは実測による温度精度の検証ではありません。
