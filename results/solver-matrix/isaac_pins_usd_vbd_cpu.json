@@ -1,0 +1,59 @@
+{
+  "mode": "usd-vbd",
+  "env": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "packages": {
+      "isaacsim": null,
+      "isaacsim-kernel": null,
+      "isaacsim-extscache-physics": null,
+      "usd-core": "26.5",
+      "newton": "1.6.1",
+      "warp-lang": "1.17.0",
+      "newton-usd-schemas": "0.5.0"
+    },
+    "isaacsim_module": false,
+    "nvidia_smi": null,
+    "linux_gpu_device_files": []
+  },
+  "status": "completed",
+  "scope": "Standalone CPU Newton USD -> VBD, NOT Isaac Sim/Kit or PhysX.",
+  "usd_version": [
+    0,
+    26,
+    5
+  ],
+  "solver": "SolverVBD",
+  "warnings": [],
+  "results": {
+    "steps_per_phase": 125,
+    "dt_s": 0.001,
+    "reference_edges_m": [
+      0.03999999910593033,
+      0.03999999910593033,
+      0.03999999910593033
+    ],
+    "baseline_drift_um": [
+      -0.0008293704126249857,
+      0.0004246118387452036,
+      -0.00041094503494543133
+    ],
+    "immediate_jump_um": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "target_um": [
+      11.999999731777777,
+      11.999999731777777,
+      11.999999731777777
+    ],
+    "observed_um": [
+      12.007265932235944,
+      11.996556239166068,
+      11.994028329964657
+    ],
+    "note": "Direct model.tet_poses assignment, not USDA/PhysX rest updates, no contact or thermal PDE."
+  }
+}

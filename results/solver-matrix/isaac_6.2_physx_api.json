@@ -1,0 +1,36 @@
+{
+  "mode": "wheel",
+  "env": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "packages": {
+      "isaacsim": null,
+      "isaacsim-kernel": null,
+      "isaacsim-extscache-physics": null,
+      "usd-core": null,
+      "newton": null,
+      "warp-lang": null
+    },
+    "isaacsim_module": false,
+    "nvidia_smi": null,
+    "linux_gpu_device_files": []
+  },
+  "status": "completed",
+  "scope": "Static source inspection only; no imported or running Kit.",
+  "sha256": "4754ce429f61c9ac99b9bddfa272efe7abae575f3a3701c5ce1f6fb88b6beee3",
+  "source": "isaacsim/extscache/omni.physics.tensors-110.4.4+110.4.0.lx64.r.cp312.u7f4/omni/physics/tensors/api.py",
+  "DeformableBodyView": [
+    "set_simulation_nodal_positions",
+    "set_simulation_nodal_velocities",
+    "set_simulation_nodal_kinematic_targets",
+    "get_rest_element_indices",
+    "get_rest_nodal_positions"
+  ],
+  "DeformableMaterialView": [
+    "set_dynamic_friction",
+    "set_youngs_modulus",
+    "set_poissons_ratio"
+  ],
+  "rest_setters": []
+}

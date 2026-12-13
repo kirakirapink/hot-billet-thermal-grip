@@ -1,0 +1,22 @@
+{
+  "mode": "newton",
+  "env": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "packages": {
+      "isaacsim": null,
+      "isaacsim-kernel": null,
+      "isaacsim-extscache-physics": null,
+      "usd-core": null,
+      "newton": null,
+      "warp-lang": null,
+      "newton-usd-schemas": null
+    },
+    "isaacsim_module": false,
+    "nvidia_smi": null,
+    "linux_gpu_device_files": []
+  },
+  "status": "blocked",
+  "reason": "ModuleNotFoundError: Isaac Sim missing; launch with Isaac Sim 6.2 python.sh/python.bat"
+}

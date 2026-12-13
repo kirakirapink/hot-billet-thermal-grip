@@ -1,0 +1,432 @@
+{
+  "versions": {
+    "warp": "1.20.1",
+    "mujoco": "4.1.0",
+    "mujoco_warp": "4.1.0",
+    "devices": [
+      "cpu"
+    ],
+    "requested_device": "cpu"
+  },
+  "status": "executed",
+  "gate": {
+    "rows": [
+      {
+        "diameter_shrink_um": 0.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.999999552965164,
+        "aabb_half_mm": [
+          19.999999552965164,
+          19.999999552965164,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.8516491651535,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 4,
+        "native_min_gap_um": -2.5000000000025002,
+        "warp_contacts": 4,
+        "warp_min_gap_um": -2.4978071451187134,
+        "warp_left_n": 10.145594596862793,
+        "warp_right_n": 10.145594596862793
+      },
+      {
+        "diameter_shrink_um": 5.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.997499883174896,
+        "aabb_half_mm": [
+          19.997499883174896,
+          19.997499883174896,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.850721567869186,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 2,
+        "native_min_gap_um": -0.004852491662902913,
+        "warp_contacts": 0,
+        "warp_min_gap_um": null,
+        "warp_left_n": 0.0,
+        "warp_right_n": 0.0
+      },
+      {
+        "diameter_shrink_um": 12.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.99399997293949,
+        "aabb_half_mm": [
+          19.99399997293949,
+          19.99399997293949,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.84942144155502,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 0,
+        "native_min_gap_um": null,
+        "warp_contacts": 0,
+        "warp_min_gap_um": null,
+        "warp_left_n": 0.0,
+        "warp_right_n": 0.0
+      },
+      {
+        "diameter_shrink_um": 24.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.98800039291382,
+        "aabb_half_mm": [
+          19.98800039291382,
+          19.98800039291382,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.84719371795654,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 0,
+        "native_min_gap_um": null,
+        "warp_contacts": 0,
+        "warp_min_gap_um": null,
+        "warp_left_n": 0.0,
+        "warp_right_n": 0.0
+      },
+      {
+        "diameter_shrink_um": 48.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.975999370217323,
+        "aabb_half_mm": [
+          19.975999370217323,
+          19.975999370217323,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.84274199604988,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 0,
+        "native_min_gap_um": null,
+        "warp_contacts": 0,
+        "warp_min_gap_um": null,
+        "warp_left_n": 0.0,
+        "warp_right_n": 0.0
+      },
+      {
+        "diameter_shrink_um": 0.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.999999552965164,
+        "aabb_half_mm": [
+          19.999999552965164,
+          19.999999552965164,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.8516491651535,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 4,
+        "native_min_gap_um": -2.5000000000025002,
+        "warp_contacts": 4,
+        "warp_min_gap_um": -2.4978071451187134,
+        "warp_left_n": 10.145594596862793,
+        "warp_right_n": 10.145594596862793
+      }
+    ],
+    "bounds_corrections": 0,
+    "contact_gate_passed": true
+  },
+  "runs": [
+    {
+      "native": {
+        "backend": "native",
+        "case": "marginal_fixed",
+        "overtravel_um": 115.0,
+        "thermal_feedback": false,
+        "friction": 0.18,
+        "simulation_s": 2.1,
+        "runtime_s": 0.3849869099992702,
+        "speed_ratio": 5.454730915406919,
+        "interval_ms": {
+          "p50": 3.2790299999305716,
+          "p95": 5.237098999941736,
+          "over_20ms": 0,
+          "total": 105
+        },
+        "lifted": true,
+        "peak_z_mm": 99.9727708887573,
+        "first_20mm_relative_slip_s": null,
+        "peak_bilateral_n": 10.22488710387091,
+        "final": {
+          "t_s": 2.0999999999998797,
+          "height_mm": 99.97246963909815,
+          "axial_mm": 0.005022666232920736,
+          "left_n": 10.202073003092565,
+          "right_n": 10.202073003091417,
+          "support_n": 0.0,
+          "lift_mm": 79.98150858564095,
+          "slip_mm": 0.009038946542819226,
+          "grip_gap_mm": 39.99671273340295,
+          "temp_c": 498.986254363126,
+          "diam_requested_mm": 39.99878350523575,
+          "diam_collider_mm": 40.0,
+          "aabb_half_x_mm": 20.0,
+          "energy_error_j": -1.0231815394945443e-11
+        },
+        "bounds_corrections": 0
+      },
+      "mjwarp": {
+        "backend": "mjwarp",
+        "case": "marginal_fixed",
+        "overtravel_um": 115.0,
+        "thermal_feedback": false,
+        "friction": 0.18,
+        "simulation_s": 2.1,
+        "runtime_s": 16.813530624000578,
+        "speed_ratio": 0.12489940673152504,
+        "interval_ms": {
+          "p50": 156.73264199995174,
+          "p95": 222.7019584000118,
+          "over_20ms": 105,
+          "total": 105
+        },
+        "lifted": false,
+        "peak_z_mm": 20.071718841791153,
+        "first_20mm_relative_slip_s": null,
+        "peak_bilateral_n": 15.495197296142578,
+        "final": {
+          "t_s": 2.1,
+          "height_mm": 19.99959908425808,
+          "axial_mm": 0.007146572897909209,
+          "left_n": 0.0,
+          "right_n": 0.0,
+          "support_n": 3.3284549713134766,
+          "lift_mm": 79.99999076128006,
+          "slip_mm": 80.00039167702198,
+          "grip_gap_mm": 39.770002231001854,
+          "temp_c": 498.98617041430316,
+          "diam_requested_mm": 39.99878340449716,
+          "diam_collider_mm": 39.99999910593033,
+          "aabb_half_x_mm": 19.999999552965164,
+          "energy_error_j": -1.0550138540565968e-10
+        },
+        "bounds_corrections": 0
+      }
+    },
+    {
+      "native": {
+        "backend": "native",
+        "case": "marginal_shrink",
+        "overtravel_um": 115.0,
+        "thermal_feedback": true,
+        "friction": 0.18,
+        "simulation_s": 2.1,
+        "runtime_s": 0.5684905830019034,
+        "speed_ratio": 3.6939925880759383,
+        "interval_ms": {
+          "p50": 6.109430000151406,
+          "p95": 6.667520999917541,
+          "over_20ms": 0,
+          "total": 105
+        },
+        "lifted": true,
+        "peak_z_mm": 99.97441882824197,
+        "first_20mm_relative_slip_s": null,
+        "peak_bilateral_n": 10.20593197240273,
+        "final": {
+          "t_s": 2.0999999999998797,
+          "height_mm": 99.97432019819874,
+          "axial_mm": 0.004442599256430555,
+          "left_n": 10.148612356096727,
+          "right_n": 10.148612356098436,
+          "support_n": 0.0,
+          "lift_mm": 79.98150858564092,
+          "slip_mm": 0.007188387442180755,
+          "grip_gap_mm": 39.99552489448808,
+          "temp_c": 498.98625412836054,
+          "diam_requested_mm": 39.998783504954034,
+          "diam_collider_mm": 39.99879506810305,
+          "aabb_half_x_mm": 19.999397534051525,
+          "energy_error_j": -8.344613888766617e-11
+        },
+        "bounds_corrections": 0
+      },
+      "mjwarp": {
+        "backend": "mjwarp",
+        "case": "marginal_shrink",
+        "overtravel_um": 115.0,
+        "thermal_feedback": true,
+        "friction": 0.18,
+        "simulation_s": 2.1,
+        "runtime_s": 18.637121856999784,
+        "speed_ratio": 0.1126783425098053,
+        "interval_ms": {
+          "p50": 177.0925249998072,
+          "p95": 246.73934260008534,
+          "over_20ms": 105,
+          "total": 105
+        },
+        "lifted": false,
+        "peak_z_mm": 20.20161785185337,
+        "first_20mm_relative_slip_s": null,
+        "peak_bilateral_n": 14.490051746368408,
+        "final": {
+          "t_s": 2.1,
+          "height_mm": 19.999006763100624,
+          "axial_mm": -0.004488195827434538,
+          "left_n": 0.0,
+          "right_n": 0.0,
+          "support_n": 3.328455090522766,
+          "lift_mm": 79.99999076128006,
+          "slip_mm": 80.00098399817944,
+          "grip_gap_mm": 39.770002231001854,
+          "temp_c": 498.98617009556233,
+          "diam_requested_mm": 39.998783404114675,
+          "diam_collider_mm": 39.998795837163925,
+          "aabb_half_x_mm": 19.999397918581963,
+          "energy_error_j": -6.843947630841285e-11
+        },
+        "bounds_corrections": 0
+      }
+    },
+    {
+      "native": {
+        "backend": "native",
+        "case": "strong_fixed",
+        "overtravel_um": 500.0,
+        "thermal_feedback": false,
+        "friction": 0.18,
+        "simulation_s": 2.1,
+        "runtime_s": 0.5115068039992821,
+        "speed_ratio": 4.105517235706111,
+        "interval_ms": {
+          "p50": 4.644911000013963,
+          "p95": 9.050648199945499,
+          "over_20ms": 0,
+          "total": 105
+        },
+        "lifted": true,
+        "peak_z_mm": 99.98099021348047,
+        "first_20mm_relative_slip_s": null,
+        "peak_bilateral_n": 44.36171880503021,
+        "final": {
+          "t_s": 2.0999999999998797,
+          "height_mm": 99.98089223051896,
+          "axial_mm": 0.004285061290442077,
+          "left_n": 44.36171780190224,
+          "right_n": 44.36171780190393,
+          "support_n": 0.0,
+          "lift_mm": 79.98150858564102,
+          "slip_mm": 0.0006163551220655927,
+          "grip_gap_mm": 39.98581595116804,
+          "temp_c": 498.9865494409119,
+          "diam_requested_mm": 39.998783859329095,
+          "diam_collider_mm": 40.0,
+          "aabb_half_x_mm": 20.0,
+          "energy_error_j": -1.5552359400317073e-10
+        },
+        "bounds_corrections": 0
+      },
+      "mjwarp": {
+        "backend": "mjwarp",
+        "case": "strong_fixed",
+        "overtravel_um": 500.0,
+        "thermal_feedback": false,
+        "friction": 0.18,
+        "simulation_s": 2.1,
+        "runtime_s": 18.684984576000033,
+        "speed_ratio": 0.1123897101150059,
+        "interval_ms": {
+          "p50": 180.51574199989773,
+          "p95": 248.12463419998488,
+          "over_20ms": 105,
+          "total": 105
+        },
+        "lifted": true,
+        "peak_z_mm": 99.05747324228287,
+        "first_20mm_relative_slip_s": null,
+        "peak_bilateral_n": 44.906028747558594,
+        "final": {
+          "t_s": 2.1,
+          "height_mm": 98.74679893255234,
+          "axial_mm": 0.004275158062228002,
+          "left_n": 44.45487976074219,
+          "right_n": 44.4537353515625,
+          "support_n": 0.0,
+          "lift_mm": 79.98136430978775,
+          "slip_mm": 1.2345653772354166,
+          "grip_gap_mm": 39.95635429024696,
+          "temp_c": 498.98647318297236,
+          "diam_requested_mm": 39.99878376781957,
+          "diam_collider_mm": 39.99999910593033,
+          "aabb_half_x_mm": 19.999999552965164,
+          "energy_error_j": -4.615685611497611e-11
+        },
+        "bounds_corrections": 0
+      }
+    },
+    {
+      "native": {
+        "backend": "native",
+        "case": "strong_shrink",
+        "overtravel_um": 500.0,
+        "thermal_feedback": true,
+        "friction": 0.18,
+        "simulation_s": 2.1,
+        "runtime_s": 0.5092033049998008,
+        "speed_ratio": 4.124089493097107,
+        "interval_ms": {
+          "p50": 4.274611000028017,
+          "p95": 7.287792199895192,
+          "over_20ms": 0,
+          "total": 105
+        },
+        "lifted": true,
+        "peak_z_mm": 99.98075773957544,
+        "first_20mm_relative_slip_s": null,
+        "peak_bilateral_n": 44.33595138183085,
+        "final": {
+          "t_s": 2.0999999999998797,
+          "height_mm": 99.98065975466093,
+          "axial_mm": 0.004263427035294138,
+          "left_n": 44.30825417216229,
+          "right_n": 44.30825417216266,
+          "support_n": 0.0,
+          "lift_mm": 79.98150858564077,
+          "slip_mm": 0.0008488309798382332,
+          "grip_gap_mm": 39.98462802532581,
+          "temp_c": 498.98654909981207,
+          "diam_requested_mm": 39.99878385891977,
+          "diam_collider_mm": 39.99879541744719,
+          "aabb_half_x_mm": 19.999397708723595,
+          "energy_error_j": -1.1323209037072957e-10
+        },
+        "bounds_corrections": 0
+      },
+      "mjwarp": {
+        "backend": "mjwarp",
+        "case": "strong_shrink",
+        "overtravel_um": 500.0,
+        "thermal_feedback": true,
+        "friction": 0.18,
+        "simulation_s": 2.1,
+        "runtime_s": 17.25415969499886,
+        "speed_ratio": 0.12170978112650062,
+        "interval_ms": {
+          "p50": 163.08725599992613,
+          "p95": 211.05736879994765,
+          "over_20ms": 105,
+          "total": 105
+        },
+        "lifted": true,
+        "peak_z_mm": 99.10815209150314,
+        "first_20mm_relative_slip_s": null,
+        "peak_bilateral_n": 44.86723709106445,
+        "final": {
+          "t_s": 2.1,
+          "height_mm": 98.76327216625214,
+          "axial_mm": 0.004317968432587804,
+          "left_n": 37.23090171813965,
+          "right_n": 36.830379486083984,
+          "support_n": 0.0,
+          "lift_mm": 79.98134940862656,
+          "slip_mm": 1.2180772423744242,
+          "grip_gap_mm": 39.70869047194719,
+          "temp_c": 498.98647361523416,
+          "diam_requested_mm": 39.99878376833828,
+          "diam_collider_mm": 39.998795837163925,
+          "aabb_half_x_mm": 19.999397918581963,
+          "energy_error_j": -8.185452315956354e-12
+        },
+        "bounds_corrections": 0
+      }
+    }
+  ]
+}

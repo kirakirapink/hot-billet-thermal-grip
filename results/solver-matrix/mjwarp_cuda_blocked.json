@@ -1,0 +1,13 @@
+{
+  "versions": {
+    "warp": "1.17.0",
+    "mujoco": "3.12.0",
+    "mujoco_warp": "3.12.0",
+    "devices": [
+      "cpu"
+    ],
+    "requested_device": "cuda:0"
+  },
+  "status": "device_unavailable",
+  "reason": "No device substitution performed"
+}

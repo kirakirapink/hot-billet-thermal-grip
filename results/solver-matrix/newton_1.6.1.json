@@ -1,0 +1,433 @@
+{
+  "newton": "1.6.1",
+  "warp": "1.17.0",
+  "numpy": "2.5.5",
+  "python": "3.12.16",
+  "device": "cpu",
+  "cuda_devices": 0,
+  "hot_diameter_m": 0.04,
+  "length_m": 0.1,
+  "solves_thermal_field": false,
+  "runs": [
+    {
+      "backend": "vbd",
+      "mode": "free_tetrahedra",
+      "vertices": 85,
+      "tets": 192,
+      "density_kg_m3": 2700.0,
+      "mass_kg": 0.33063843846321106,
+      "young_pa": 20200000000.0,
+      "poisson": 0.42,
+      "iterations": 8,
+      "steps": 20,
+      "dt_s": 0.001,
+      "relaxation": null,
+      "all_diameters_within_1um": false,
+      "measurements": {
+        "0": {
+          "dX_um": -0.029802322387695312,
+          "dZ_um": -0.02421438694000244,
+          "dY_um": -0.014901161193847656,
+          "target_axial_um": 0.0,
+          "xyz_max_error_um": 0.03392613124132325,
+          "within_1um_diameters": true,
+          "elapsed_including_possible_jit_s": 0.14709156499998244
+        },
+        "1": {
+          "dX_um": 0.994652509689331,
+          "dZ_um": 0.9313225746154785,
+          "dY_um": 2.466142177581787,
+          "target_axial_um": 2.5,
+          "xyz_max_error_um": 0.09311423099479085,
+          "within_1um_diameters": true,
+          "elapsed_including_possible_jit_s": 0.09063449799987211
+        },
+        "12": {
+          "dX_um": 11.38634979724884,
+          "dZ_um": 11.285766959190369,
+          "dY_um": 29.608607292175293,
+          "target_axial_um": 30.000000000000004,
+          "xyz_max_error_um": 1.010554115056353,
+          "within_1um_diameters": true,
+          "elapsed_including_possible_jit_s": 0.08365617799995562
+        },
+        "24": {
+          "dX_um": 22.824853658676147,
+          "dZ_um": 22.625550627708435,
+          "dY_um": 59.235841035842896,
+          "target_axial_um": 60.00000000000001,
+          "xyz_max_error_um": 1.9875722045993331,
+          "within_1um_diameters": false,
+          "elapsed_including_possible_jit_s": 0.08335593900005733
+        }
+      },
+      "status": "executed"
+    },
+    {
+      "backend": "xpbd",
+      "mode": "free_tetrahedra",
+      "vertices": 85,
+      "tets": 192,
+      "density_kg_m3": 2700.0,
+      "mass_kg": 0.33063843846321106,
+      "young_pa": 20200000000.0,
+      "poisson": 0.42,
+      "iterations": 8,
+      "steps": 20,
+      "dt_s": 0.001,
+      "relaxation": 0.9,
+      "all_diameters_within_1um": false,
+      "measurements": {
+        "0": {
+          "dX_um": -154173130.9518218,
+          "dZ_um": -144460801.08731985,
+          "dY_um": -165861425.77975988,
+          "target_axial_um": 0.0,
+          "xyz_max_error_um": 99522727.9663086,
+          "within_1um_diameters": false,
+          "elapsed_including_possible_jit_s": 0.10028405900015969
+        },
+        "1": {
+          "dX_um": -216681252.44230032,
+          "dZ_um": -139510987.2445464,
+          "dY_um": -191864866.63669348,
+          "target_axial_um": 2.5,
+          "xyz_max_error_um": 125361487.14781888,
+          "within_1um_diameters": false,
+          "elapsed_including_possible_jit_s": 0.04530088399997112
+        },
+        "12": {
+          "dX_um": -171152733.7655425,
+          "dZ_um": -151730072.9379058,
+          "dY_um": -183580335.99704504,
+          "target_axial_um": 30.000000000000004,
+          "xyz_max_error_um": 105638972.06490003,
+          "within_1um_diameters": false,
+          "elapsed_including_possible_jit_s": 0.04634735899981024
+        },
+        "24": {
+          "dX_um": -217933442.0785308,
+          "dZ_um": -181939225.15958548,
+          "dY_um": -199243406.67575598,
+          "target_axial_um": 60.00000000000001,
+          "xyz_max_error_um": 125257194.51904297,
+          "within_1um_diameters": false,
+          "elapsed_including_possible_jit_s": 0.046306225999842354
+        }
+      },
+      "status": "executed"
+    },
+    {
+      "backend": "xpbd",
+      "mode": "free_tetrahedra",
+      "vertices": 85,
+      "tets": 192,
+      "density_kg_m3": 2700.0,
+      "mass_kg": 0.33063843846321106,
+      "young_pa": 20200000000.0,
+      "poisson": 0.42,
+      "iterations": 8,
+      "steps": 20,
+      "dt_s": 0.001,
+      "relaxation": 0.1,
+      "all_diameters_within_1um": false,
+      "measurements": {
+        "0": {
+          "dX_um": 0.0,
+          "dZ_um": 0.0,
+          "dY_um": 0.0,
+          "target_axial_um": 0.0,
+          "xyz_max_error_um": 0.0001396326804181669,
+          "within_1um_diameters": true,
+          "elapsed_including_possible_jit_s": 0.09685148400012622
+        },
+        "1": {
+          "dX_um": 1.1511147022247314,
+          "dZ_um": 1.296401023864746,
+          "dY_um": -0.21979212760925293,
+          "target_axial_um": 2.5,
+          "xyz_max_error_um": 1.4064622111675806,
+          "within_1um_diameters": true,
+          "elapsed_including_possible_jit_s": 0.03978603700011263
+        },
+        "12": {
+          "dX_um": 15.133991837501526,
+          "dZ_um": 16.013160347938538,
+          "dY_um": 4.69014048576355,
+          "target_axial_um": 30.000000000000004,
+          "xyz_max_error_um": 12.69404552876885,
+          "within_1um_diameters": false,
+          "elapsed_including_possible_jit_s": 0.03990774399994734
+        },
+        "24": {
+          "dX_um": 30.251219868659973,
+          "dZ_um": 32.15856850147247,
+          "dY_um": 9.42125916481018,
+          "target_axial_um": 60.00000000000001,
+          "xyz_max_error_um": 25.440245121723105,
+          "within_1um_diameters": false,
+          "elapsed_including_possible_jit_s": 0.04133791200001724
+        }
+      },
+      "status": "executed"
+    },
+    {
+      "backend": "vbd",
+      "mode": "rigid_jaws",
+      "steps": 20,
+      "dt_s": 0.001,
+      "overtravel_um": 115.0,
+      "iterations": 8,
+      "friction": 0.18,
+      "initial_gap_um": 39995.00107765198,
+      "gate_shrink_um": [
+        0.0,
+        5.0,
+        12.0,
+        24.0,
+        48.0,
+        0.0
+      ],
+      "contacts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "bracket_ok": true,
+      "cylinder_mass_kg": 0.3392919898033142,
+      "measurements": {
+        "0": {
+          "elapsed_including_possible_jit_s": 0.09598238099988521,
+          "z_loss_mm": 0.31085163936950266,
+          "gap_mm": 39.98729158937931,
+          "contacts_before_last_step": 4
+        },
+        "12": {
+          "elapsed_including_possible_jit_s": 0.09222941200005152,
+          "z_loss_mm": 0.3780663828365505,
+          "gap_mm": 39.97586612403393,
+          "contacts_before_last_step": 4
+        }
+      },
+      "status": "executed"
+    },
+    {
+      "backend": "vbd",
+      "mode": "rigid_jaws",
+      "steps": 160,
+      "dt_s": 0.000125,
+      "overtravel_um": 115.0,
+      "iterations": 8,
+      "friction": 0.18,
+      "initial_gap_um": 39995.00107765198,
+      "gate_shrink_um": [
+        0.0,
+        5.0,
+        12.0,
+        24.0,
+        48.0,
+        0.0
+      ],
+      "contacts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "bracket_ok": true,
+      "cylinder_mass_kg": 0.3392919898033142,
+      "measurements": {
+        "0": {
+          "elapsed_including_possible_jit_s": 0.6017644249998284,
+          "z_loss_mm": 0.3959154128096998,
+          "gap_mm": 39.99084924161434,
+          "contacts_before_last_step": 4
+        },
+        "12": {
+          "elapsed_including_possible_jit_s": 0.6359761749999961,
+          "z_loss_mm": 0.4224415170028806,
+          "gap_mm": 39.97905497252941,
+          "contacts_before_last_step": 4
+        }
+      },
+      "status": "executed"
+    },
+    {
+      "backend": "xpbd",
+      "mode": "rigid_jaws",
+      "steps": 20,
+      "dt_s": 0.001,
+      "overtravel_um": 115.0,
+      "iterations": 8,
+      "friction": 0.18,
+      "initial_gap_um": 39995.00107765198,
+      "gate_shrink_um": [
+        0.0,
+        5.0,
+        12.0,
+        24.0,
+        48.0,
+        0.0
+      ],
+      "contacts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "bracket_ok": true,
+      "cylinder_mass_kg": 0.3392919898033142,
+      "measurements": {
+        "0": {
+          "elapsed_including_possible_jit_s": 0.0573186369999803,
+          "z_loss_mm": 0.09660550131229684,
+          "gap_mm": 39.905946150422096,
+          "contacts_before_last_step": 4
+        },
+        "12": {
+          "elapsed_including_possible_jit_s": 0.056880842000055054,
+          "z_loss_mm": 0.11750350677175447,
+          "gap_mm": 39.89871908724308,
+          "contacts_before_last_step": 4
+        }
+      },
+      "status": "executed"
+    },
+    {
+      "backend": "xpbd",
+      "mode": "rigid_jaws",
+      "steps": 160,
+      "dt_s": 0.000125,
+      "overtravel_um": 115.0,
+      "iterations": 8,
+      "friction": 0.18,
+      "initial_gap_um": 39995.00107765198,
+      "gate_shrink_um": [
+        0.0,
+        5.0,
+        12.0,
+        24.0,
+        48.0,
+        0.0
+      ],
+      "contacts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "bracket_ok": true,
+      "cylinder_mass_kg": 0.3392919898033142,
+      "measurements": {
+        "0": {
+          "elapsed_including_possible_jit_s": 0.37086156800000936,
+          "z_loss_mm": 0.00800815087131923,
+          "gap_mm": 39.99279011785984,
+          "contacts_before_last_step": 4
+        },
+        "12": {
+          "elapsed_including_possible_jit_s": 0.4428595680001308,
+          "z_loss_mm": 0.009161294656223617,
+          "gap_mm": 39.981223091483116,
+          "contacts_before_last_step": 4
+        }
+      },
+      "status": "executed"
+    },
+    {
+      "backend": "featherstone",
+      "mode": "rigid_jaws",
+      "steps": 20,
+      "dt_s": 0.001,
+      "overtravel_um": 115.0,
+      "iterations": null,
+      "friction": 0.18,
+      "initial_gap_um": 39995.00107765198,
+      "gate_shrink_um": [
+        0.0,
+        5.0,
+        12.0,
+        24.0,
+        48.0,
+        0.0
+      ],
+      "contacts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "bracket_ok": true,
+      "cylinder_mass_kg": 0.3392919898033142,
+      "measurements": {
+        "0": {
+          "elapsed_including_possible_jit_s": 0.03414556100005939,
+          "z_loss_mm": 149.58171546459198,
+          "gap_mm": 48.87590874731541,
+          "contacts_before_last_step": 0
+        },
+        "12": {
+          "elapsed_including_possible_jit_s": 0.0272719810000126,
+          "z_loss_mm": 1178.945779800415,
+          "gap_mm": 47.28858117759228,
+          "contacts_before_last_step": 0
+        }
+      },
+      "status": "executed"
+    },
+    {
+      "backend": "featherstone",
+      "mode": "rigid_jaws",
+      "steps": 160,
+      "dt_s": 0.000125,
+      "overtravel_um": 115.0,
+      "iterations": null,
+      "friction": 0.18,
+      "initial_gap_um": 39995.00107765198,
+      "gate_shrink_um": [
+        0.0,
+        5.0,
+        12.0,
+        24.0,
+        48.0,
+        0.0
+      ],
+      "contacts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "bracket_ok": true,
+      "cylinder_mass_kg": 0.3392919898033142,
+      "measurements": {
+        "0": {
+          "elapsed_including_possible_jit_s": 0.18663647099992886,
+          "z_loss_mm": 0.04394521238282323,
+          "gap_mm": 39.990866005420685,
+          "contacts_before_last_step": 4
+        },
+        "12": {
+          "elapsed_including_possible_jit_s": 0.21494000999996388,
+          "z_loss_mm": 0.04567813812172972,
+          "gap_mm": 39.97912389039993,
+          "contacts_before_last_step": 4
+        }
+      },
+      "status": "executed"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "newton": "1.6.1",
+  "warp": "1.17.0",
+  "device": "cpu",
+  "checks": [
+    {
+      "backend": "vbd",
+      "contacts_fed_to_solver": false,
+      "gap_mm": 39.995,
+      "particle_radius_um": 1.0,
+      "dt_s": 0.001,
+      "iterations": 8,
+      "frame_steps": 20,
+      "soft_body_relaxation": null,
+      "frames": [
+        {
+          "target_diameter_loss_um": 0.0,
+          "x_loss_um": -0.028908252715231786,
+          "center_x_um": 0.011175870895385742,
+          "contact_count": 2,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 12.0,
+          "x_loss_um": 11.459887027741312,
+          "center_x_um": -0.09872019290924072,
+          "contact_count": 0,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 24.0,
+          "x_loss_um": 22.76986837387168,
+          "center_x_um": -0.1993030309677124,
+          "contact_count": 0,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 0.0,
+          "x_loss_um": -0.25987625121987046,
+          "center_x_um": 0.040978193283081055,
+          "contact_count": 2,
+          "max_jaw_pose_delta": 0.0
+        }
+      ],
+      "contact_switch_ok": true,
+      "jaws_fixed": true
+    },
+    {
+      "backend": "vbd",
+      "contacts_fed_to_solver": true,
+      "gap_mm": 39.995,
+      "particle_radius_um": 1.0,
+      "dt_s": 0.001,
+      "iterations": 8,
+      "frame_steps": 20,
+      "soft_body_relaxation": null,
+      "frames": [
+        {
+          "target_diameter_loss_um": 0.0,
+          "x_loss_um": -0.01400709152138413,
+          "center_x_um": 0.003725290298461914,
+          "contact_count": 2,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 12.0,
+          "x_loss_um": 11.316463351250528,
+          "center_x_um": -0.12200325727462769,
+          "contact_count": 0,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 24.0,
+          "x_loss_um": 22.55193889141166,
+          "center_x_um": -0.2300366759300232,
+          "contact_count": 0,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 0.0,
+          "x_loss_um": -0.537410378455283,
+          "center_x_um": 0.02514570951461792,
+          "contact_count": 2,
+          "max_jaw_pose_delta": 0.0
+        }
+      ],
+      "contact_switch_ok": true,
+      "jaws_fixed": true
+    },
+    {
+      "backend": "xpbd",
+      "contacts_fed_to_solver": false,
+      "gap_mm": 39.995,
+      "particle_radius_um": 1.0,
+      "dt_s": 0.001,
+      "iterations": 8,
+      "frame_steps": 20,
+      "soft_body_relaxation": 0.1,
+      "frames": [
+        {
+          "target_diameter_loss_um": 0.0,
+          "x_loss_um": 0.0008940696724635266,
+          "center_x_um": 0.0,
+          "contact_count": 2,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 12.0,
+          "x_loss_um": 15.073418617249368,
+          "center_x_um": 0.3259629011154175,
+          "contact_count": 0,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 24.0,
+          "x_loss_um": 31.50381147861564,
+          "center_x_um": 0.6565824151039124,
+          "contact_count": 0,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 0.0,
+          "x_loss_um": -4.923939704894186,
+          "center_x_um": 0.24773180484771729,
+          "contact_count": 2,
+          "max_jaw_pose_delta": 0.0
+        }
+      ],
+      "contact_switch_ok": true,
+      "jaws_fixed": true
+    },
+    {
+      "backend": "xpbd",
+      "contacts_fed_to_solver": true,
+      "gap_mm": 39.995,
+      "particle_radius_um": 1.0,
+      "dt_s": 0.001,
+      "iterations": 8,
+      "frame_steps": 20,
+      "soft_body_relaxation": 0.1,
+      "frames": [
+        {
+          "target_diameter_loss_um": 0.0,
+          "x_loss_um": 20.320490002632972,
+          "center_x_um": 0.43120235204696655,
+          "contact_count": 0,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 12.0,
+          "x_loss_um": 56.290030479431984,
+          "center_x_um": 0.1601874828338623,
+          "contact_count": 0,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 24.0,
+          "x_loss_um": 93.2039320468911,
+          "center_x_um": -0.054016709327697754,
+          "contact_count": 0,
+          "max_jaw_pose_delta": 0.0
+        },
+        {
+          "target_diameter_loss_um": 0.0,
+          "x_loss_um": 78.94910871982658,
+          "center_x_um": -1.4835968613624573,
+          "contact_count": 0,
+          "max_jaw_pose_delta": 0.0
+        }
+      ],
+      "contact_switch_ok": false,
+      "jaws_fixed": true
+    }
+  ]
+}

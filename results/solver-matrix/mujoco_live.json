@@ -1,0 +1,263 @@
+[
+  {
+    "backend": "mujoco-cpu",
+    "backend_version": "3.3.7",
+    "platform": "Linux x86_64",
+    "case": "marginal_fixed",
+    "pad_length_mm": 40.0,
+    "thermal_feedback": false,
+    "events": [],
+    "simulation_s": 90.0,
+    "runtime_s": 18.763234865000868,
+    "speed_ratio": 4.796614264413294,
+    "interval_ms": {
+      "p50": 3.719045500076845,
+      "p95": 6.062673899987203,
+      "p99": 7.035474400011033,
+      "max": 25.32062400007362,
+      "over_20ms": 3
+    },
+    "lifted": true,
+    "first_1mm_descent": null,
+    "first_20mm_descent": null,
+    "max_energy_error_j": 2.7830537874251604e-10,
+    "final": {
+      "t_s": 90.00000000006568,
+      "command_gap_mm": null,
+      "command_lift_mm": null,
+      "temp_c": 459.5278991948239,
+      "diam_requested_mm": 39.95143347903379,
+      "diam_collider_mm": 40.0,
+      "grip_gap_mm": 39.99818142635517,
+      "left_n": 10.268177035223214,
+      "right_n": 10.268183903786277,
+      "support_n": 0.0,
+      "height_mm": 99.90359562010586,
+      "slip_mm": 0.07791296553516514,
+      "energy_error_j": 1.0186340659856796e-10
+    }
+  },
+  {
+    "backend": "mujoco-cpu",
+    "backend_version": "3.3.7",
+    "platform": "Linux x86_64",
+    "case": "marginal_shrink",
+    "pad_length_mm": 40.0,
+    "thermal_feedback": true,
+    "events": [],
+    "simulation_s": 90.0,
+    "runtime_s": 23.50788013300553,
+    "speed_ratio": 3.828503441858129,
+    "interval_ms": {
+      "p50": 4.977210999982162,
+      "p95": 7.725207600049089,
+      "p99": 10.340771889979173,
+      "max": 31.47607699997934,
+      "over_20ms": 5
+    },
+    "lifted": true,
+    "first_1mm_descent": {
+      "t_s": 40.47899999999636,
+      "collision_shrink_um": 22.702837341757874
+    },
+    "first_20mm_descent": {
+      "t_s": 40.631999999996005,
+      "collision_shrink_um": 22.789655836658042
+    },
+    "max_energy_error_j": 5.493347998708487e-10,
+    "final": {
+      "t_s": 90.00000000006568,
+      "command_gap_mm": null,
+      "command_lift_mm": null,
+      "temp_c": 459.55968713102226,
+      "diam_requested_mm": 39.95147162455723,
+      "diam_collider_mm": 39.951481649616376,
+      "grip_gap_mm": 39.77,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "support_n": 3.328457410625588,
+      "height_mm": 19.975345534484656,
+      "slip_mm": 80.02465446551528,
+      "energy_error_j": -3.92901711165905e-10
+    }
+  },
+  {
+    "backend": "mujoco-cpu",
+    "backend_version": "3.3.7",
+    "platform": "Linux x86_64",
+    "case": "rescue",
+    "pad_length_mm": 40.0,
+    "thermal_feedback": true,
+    "events": [
+      {
+        "scheduled_s": 25.0,
+        "applied_t_s": 25.0,
+        "closure_m": 0.0125,
+        "lift_m": null
+      }
+    ],
+    "simulation_s": 90.0,
+    "runtime_s": 25.888900281003657,
+    "speed_ratio": 3.4763933200375745,
+    "interval_ms": {
+      "p50": 5.294316000060917,
+      "p95": 7.4738982000610585,
+      "p99": 13.059920260051305,
+      "max": 69.87984400007008,
+      "over_20ms": 7
+    },
+    "lifted": true,
+    "first_1mm_descent": null,
+    "first_20mm_descent": null,
+    "max_energy_error_j": 4.2928149923682213e-10,
+    "final": {
+      "t_s": 90.00000000006568,
+      "command_gap_mm": 39.0,
+      "command_lift_mm": null,
+      "temp_c": 459.4304884086208,
+      "diam_requested_mm": 39.95131658609035,
+      "diam_collider_mm": 39.95132668363885,
+      "grip_gap_mm": 39.94398621984163,
+      "left_n": 42.47939433083179,
+      "right_n": 42.47940325227185,
+      "support_n": 0.0,
+      "height_mm": 99.90199799850807,
+      "slip_mm": 0.07951058713261128,
+      "energy_error_j": 3.4924596548080444e-10
+    }
+  },
+  {
+    "backend": "mujoco-cpu",
+    "backend_version": "3.3.7",
+    "platform": "Linux x86_64",
+    "case": "release_early",
+    "pad_length_mm": 40.0,
+    "thermal_feedback": true,
+    "events": [
+      {
+        "scheduled_s": 5.0,
+        "applied_t_s": 5.0,
+        "closure_m": 0.0115,
+        "lift_m": null
+      }
+    ],
+    "simulation_s": 90.0,
+    "runtime_s": 18.344433429996343,
+    "speed_ratio": 4.906120450296074,
+    "interval_ms": {
+      "p50": 3.6198385000147937,
+      "p95": 5.700578299962445,
+      "p99": 10.331919720074465,
+      "max": 24.85121799998069,
+      "over_20ms": 3
+    },
+    "lifted": true,
+    "first_1mm_descent": {
+      "t_s": 5.013000000000009,
+      "collision_shrink_um": 2.889026586724852
+    },
+    "first_20mm_descent": {
+      "t_s": 5.064000000000026,
+      "collision_shrink_um": 2.923548201645698
+    },
+    "max_energy_error_j": 4.001776687800884e-10,
+    "final": {
+      "t_s": 90.00000000006568,
+      "command_gap_mm": 41.0,
+      "command_lift_mm": null,
+      "temp_c": 459.56525273794796,
+      "diam_requested_mm": 39.95147830328554,
+      "diam_collider_mm": 39.951488328551065,
+      "grip_gap_mm": 41.00000000000001,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "support_n": 3.328457410683722,
+      "height_mm": 19.975348873957373,
+      "slip_mm": 80.02465112604258,
+      "energy_error_j": 2.3283064365386963e-10
+    }
+  },
+  {
+    "backend": "mujoco-cpu",
+    "backend_version": "3.3.7",
+    "platform": "Linux x86_64",
+    "case": "lift_early",
+    "pad_length_mm": 40.0,
+    "thermal_feedback": true,
+    "events": [
+      {
+        "scheduled_s": 0.8,
+        "applied_t_s": 0.8,
+        "closure_m": null,
+        "lift_m": 0.08
+      }
+    ],
+    "simulation_s": 90.0,
+    "runtime_s": 19.902642325993725,
+    "speed_ratio": 4.52201263158189,
+    "interval_ms": {
+      "p50": 4.576891000056094,
+      "p95": 5.664611649962126,
+      "p99": 9.364914869984212,
+      "max": 23.34967299998425,
+      "over_20ms": 1
+    },
+    "lifted": false,
+    "first_1mm_descent": null,
+    "first_20mm_descent": null,
+    "max_energy_error_j": 4.43833414465189e-10,
+    "final": {
+      "t_s": 90.00000000006568,
+      "command_gap_mm": null,
+      "command_lift_mm": 80.0,
+      "temp_c": 459.56497341032576,
+      "diam_requested_mm": 39.95147796809239,
+      "diam_collider_mm": 39.951487993347556,
+      "grip_gap_mm": 39.77,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "support_n": 3.3284574106808362,
+      "height_mm": 19.975348706355348,
+      "slip_mm": 80.02465129364462,
+      "energy_error_j": -1.8189894035458565e-10
+    }
+  },
+  {
+    "backend": "mujoco-cpu",
+    "backend_version": "3.3.7",
+    "platform": "Linux x86_64",
+    "case": "short_pad",
+    "pad_length_mm": 10.0,
+    "thermal_feedback": true,
+    "events": [],
+    "simulation_s": 90.0,
+    "runtime_s": 17.253649565002206,
+    "speed_ratio": 5.21628769965043,
+    "interval_ms": {
+      "p50": 3.538464499968086,
+      "p95": 5.392646499984722,
+      "p99": 7.856262070015426,
+      "max": 25.943012999960047,
+      "over_20ms": 1
+    },
+    "lifted": false,
+    "first_1mm_descent": null,
+    "first_20mm_descent": null,
+    "max_energy_error_j": 4.001776687800884e-10,
+    "final": {
+      "t_s": 90.00000000006568,
+      "command_gap_mm": null,
+      "command_lift_mm": null,
+      "temp_c": 459.5650005678133,
+      "diam_requested_mm": 39.95147800068138,
+      "diam_collider_mm": 39.95148802593755,
+      "grip_gap_mm": 39.77,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "support_n": 3.328457410681082,
+      "height_mm": 19.975348722650374,
+      "slip_mm": 80.02465127734959,
+      "energy_error_j": 1.0186340659856796e-10
+    }
+  }
+]

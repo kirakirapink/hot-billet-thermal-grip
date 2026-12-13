@@ -1,0 +1,48 @@
+{
+  "backend": "mujoco-cpu",
+  "version": "3.3.7",
+  "rows": [
+    {
+      "diameter_shrink_um": 0.0,
+      "collider_radius_mm": 20.0,
+      "jaw_gap_mm": 39.995,
+      "contacts": 10,
+      "min_gap_um": -2.439497283795225
+    },
+    {
+      "diameter_shrink_um": 5.0,
+      "collider_radius_mm": 19.997500000000002,
+      "jaw_gap_mm": 39.995,
+      "contacts": 0,
+      "min_gap_um": null
+    },
+    {
+      "diameter_shrink_um": 12.0,
+      "collider_radius_mm": 19.994,
+      "jaw_gap_mm": 39.995,
+      "contacts": 0,
+      "min_gap_um": null
+    },
+    {
+      "diameter_shrink_um": 24.0,
+      "collider_radius_mm": 19.988,
+      "jaw_gap_mm": 39.995,
+      "contacts": 0,
+      "min_gap_um": null
+    },
+    {
+      "diameter_shrink_um": 48.0,
+      "collider_radius_mm": 19.976,
+      "jaw_gap_mm": 39.995,
+      "contacts": 0,
+      "min_gap_um": null
+    },
+    {
+      "diameter_shrink_um": 0.0,
+      "collider_radius_mm": 20.0,
+      "jaw_gap_mm": 39.995,
+      "contacts": 10,
+      "min_gap_um": -2.439497283795225
+    }
+  ]
+}

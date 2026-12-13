@@ -1,0 +1,126 @@
+{
+  "versions": {
+    "warp": "1.20.1",
+    "mujoco": "4.1.0",
+    "mujoco_warp": "4.1.0",
+    "devices": [
+      "cpu"
+    ],
+    "requested_device": "cpu"
+  },
+  "status": "executed",
+  "gate": {
+    "rows": [
+      {
+        "diameter_shrink_um": 0.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.999999552965164,
+        "aabb_half_mm": [
+          19.999999552965164,
+          19.999999552965164,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.8516491651535,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 4,
+        "native_min_gap_um": -2.5000000000025002,
+        "warp_contacts": 4,
+        "warp_min_gap_um": -2.4978071451187134,
+        "warp_left_n": 10.145594596862793,
+        "warp_right_n": 10.145594596862793
+      },
+      {
+        "diameter_shrink_um": 5.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.997499883174896,
+        "aabb_half_mm": [
+          19.997499883174896,
+          19.997499883174896,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.850721567869186,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 2,
+        "native_min_gap_um": -0.004852491662902913,
+        "warp_contacts": 0,
+        "warp_min_gap_um": null,
+        "warp_left_n": 0.0,
+        "warp_right_n": 0.0
+      },
+      {
+        "diameter_shrink_um": 12.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.99399997293949,
+        "aabb_half_mm": [
+          19.99399997293949,
+          19.99399997293949,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.84942144155502,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 0,
+        "native_min_gap_um": null,
+        "warp_contacts": 0,
+        "warp_min_gap_um": null,
+        "warp_left_n": 0.0,
+        "warp_right_n": 0.0
+      },
+      {
+        "diameter_shrink_um": 24.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.98800039291382,
+        "aabb_half_mm": [
+          19.98800039291382,
+          19.98800039291382,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.84719371795654,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 0,
+        "native_min_gap_um": null,
+        "warp_contacts": 0,
+        "warp_min_gap_um": null,
+        "warp_left_n": 0.0,
+        "warp_right_n": 0.0
+      },
+      {
+        "diameter_shrink_um": 48.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.975999370217323,
+        "aabb_half_mm": [
+          19.975999370217323,
+          19.975999370217323,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.84274199604988,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 0,
+        "native_min_gap_um": null,
+        "warp_contacts": 0,
+        "warp_min_gap_um": null,
+        "warp_left_n": 0.0,
+        "warp_right_n": 0.0
+      },
+      {
+        "diameter_shrink_um": 0.0,
+        "jaw_gap_mm": 39.995,
+        "radius_mm": 19.999999552965164,
+        "aabb_half_mm": [
+          19.999999552965164,
+          19.999999552965164,
+          50.00000074505806
+        ],
+        "rbound_mm": 53.8516491651535,
+        "bounds_valid_before_manual_fix": true,
+        "native_contacts": 4,
+        "native_min_gap_um": -2.5000000000025002,
+        "warp_contacts": 4,
+        "warp_min_gap_um": -2.4978071451187134,
+        "warp_left_n": 10.145594596862793,
+        "warp_right_n": 10.145594596862793
+      }
+    ],
+    "bounds_corrections": 0,
+    "contact_gate_passed": true
+  }
+}

@@ -57,7 +57,7 @@ class CylinderRig:
 
     def __init__(self, diameter_m=0.040, length_m=0.100, density_kg_m3=2700.0,
                  *, friction=0.18, overtravel_m=0.0005, offset_m=0.0002,
-                 tilt_rad=0.003, lift_m=0.080, timestep_s=0.001):
+                 tilt_rad=0.003, lift_m=0.080, timestep_s=0.001, pad_length_m=PAD_LENGTH_M):
         if not (0.032 <= diameter_m <= 0.060 and 0.050 <= length_m <= 0.200):
             raise ValueError("cylinder outside the example gripper's working envelope")
         if not (isfinite(density_kg_m3) and density_kg_m3 > 0 and 0 <= friction <= 2):
@@ -66,6 +66,8 @@ class CylinderRig:
             raise ValueError("jaw or lift command outside travel")
         if not (abs(offset_m) <= .005 and abs(tilt_rad) <= .10 and .0001 <= timestep_s <= .001):
             raise ValueError("expected offset <=5 mm, skew <=0.1 rad and timestep 0.1–1 ms")
+        if not 0.005 <= pad_length_m <= min(length_m, 0.060):
+            raise ValueError("pad axial length outside the rig envelope")
         self.hot_diameter_m = self.diameter_m = diameter_m
         self.mass_kg = density_kg_m3 * pi * (diameter_m / 2)**2 * length_m
         self.friction = friction
@@ -81,6 +83,7 @@ class CylinderRig:
         s.body("billet").quat[:] = (cos(tilt_rad/2), 0, 0, -sin(tilt_rad/2))
         for side, sign in (("left", -1), ("right", 1)):
             s.body("finger_"+side).pos[0] = sign * (radius + _CLEARANCE + .005)
+            s.geom("pad_"+side).size[1] = pad_length_m/2
         for pair in s.pairs:
             if pair.name in ("left_contact", "right_contact"):
                 pair.friction[:2] = friction
@@ -128,14 +131,20 @@ class CylinderRig:
         self.model, self.data = m, d
         self.diameter_m = diameter_m
 
-    def step(self, diameter_m=None):
-        """One mechanical interval; contact forces and angles refer to its solve."""
+    def step(self, diameter_m=None, *, closure_cmd_m=None, lift_cmd_m=None):
+        """One interval; optional live inputs are actuator position targets."""
+        if closure_cmd_m is not None and not -.002 <= closure_cmd_m <= .017:
+            raise ValueError("closure command outside travel")
+        if lift_cmd_m is not None and not 0 <= lift_cmd_m <= .120:
+            raise ValueError("lift command outside travel")
         if diameter_m is not None and diameter_m != self.diameter_m:
             self._resize(diameter_m)
         m, d, ids = self.model, self.data, self._drive
-        d.ctrl[ids["lift_cmd"]] = self.lift_m * _ramp(d.time, 1.0, 1.8)
+        d.ctrl[ids["lift_cmd"]] = (self.lift_m * _ramp(d.time, 1.0, 1.8)
+                                  if lift_cmd_m is None else lift_cmd_m)
         d.ctrl[ids["close_left"]] = d.ctrl[ids["close_right"]] = (
-            self.closure_m * _ramp(d.time, 0.2, 0.8))
+            self.closure_m * _ramp(d.time, 0.2, 0.8)
+            if closure_cmd_m is None else closure_cmd_m)
         mujoco.mj_step(m, d)
 
         loads = [0.0, 0.0, 0.0]
@@ -182,3 +191,4 @@ if __name__ == "__main__":
                   f"right={state.right_N:7.2f}N  gap={1000*state.gap_m:7.3f}mm  "
                   f"z={1000*state.z_m:7.3f}mm  slip={1000*state.slip_m:7.3f}mm  "
                   f"roll={state.roll_rad*180/pi:7.2f}deg")
+

@@ -1,13 +1,27 @@
 # 高温ビレットの把持・冷却・収縮 PoC
 
+- [リポジトリのミッション・共通ソルバー比較](docs/solver-matrix.md)
+- [Isaac Sim 6.2への移植と合否基準](docs/isaac-sim-6.2.md)
 - [アルミ円柱：冷却収縮による滑落とCSVからの3D再生](docs/aluminum-run.md)
 
 
 ロボットハンドで高温の鋼ビレットを閉じて持ち上げ、**把持荷重 → 接触熱抵抗 → 冷却 → 幅方向の収縮 → 把持荷重**を閉ループで計算する最小モデル。実機設備や安全審査の設計値ではなく、連成の成立と感度を見通すための試作です。
 
+## アルミ円柱をその場で計算する
+
+```sh
+python -m benchmarks.live_mujoco --output runs/live_mujoco
+# macOS の操作画面（先に下の依存をインストール）
+mjpython -m benchmarks.live_mujoco --viewer --pad-mm 40
+```
+
+Gで把持、A/Dで開閉、W/Sで昇降、Oで開放。CSVは出力であり、入力には使いません。
+`--pad-mm 10` は別の爪寸法で開始します。手動ビューアーはプラットフォーム実機の表示確認とは別で、Linuxでヘッドレスの演算・入力を検証しました。
+過去の鋼ビレット再生は、下の「実行」を参照してください。
+
 ## 実行
 
-Python 3.12（Apple Siliconではarm64版）と端末が必要。依存はMuJoCo本体のみ。NVIDIA GPU・XPBDは使いません。MuJoCoの剛体接触は標準のNewton方式（NVIDIAのNewtonプロジェクトとは別物）です。
+Python 3.12（Apple Siliconではarm64版）と端末が必要。標準の連成モデルはMuJoCo CPUで実行できます。別ソルバーの検証方法は[共通ソルバー比較](docs/solver-matrix.md)を参照してください。MuJoCoの剛体接触は標準のNewton方式（NVIDIAのNewtonプロジェクトとは別物）です。
 
 ```sh
 python3 -m venv .venv
@@ -57,3 +71,4 @@ MUJOCO_GL=egl python render_thermal.py --seconds 30 --output runs/billet-thermal
 上はEGL対応のヘッドレスLinux向け。FFmpegが必要です。生成物はMP4と同名の最終フレームPNG、時刻付きの温度・熱流CSVです。作図は `simulate.py` の連成計算を読み出すだけで、描画用の温度曲線を作っていません。
 
 左の3Dはビレットの体積平均温度、右は爪間方向の接触帯と周辺の温度（2列の計算モデル）を、同じ固定の°Cスケールで表示します。爪はそれぞれモデル内の代表温度。局所の3次元温度場ではなく、灰色の輪郭や離れて見える隙間も寸法測定には使えません。`--case open_thermal` では同じ把持動作で接触熱伝達だけを止め、爪への熱移動が0になることを確認できます。これは実測による温度精度の検証ではありません。
+
