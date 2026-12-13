@@ -44,3 +44,5 @@ python -m benchmarks.native_tolerance_probe
 ```
 
 [通常版3.3.7の再試験](../results/solver-matrix/native_3.3.7_tolerance.json) ・ [3.12.0](../results/solver-matrix/native_3.12_tolerance.json) ・ [4.1.0](../results/solver-matrix/native_4.1_tolerance.json)
+
+追加の切り分けでは、Warp側の変換後に許容誤差を `1e-10` に直接設定しても、固定径・片爪115 µmの試験は3.12.0／4.1.0とも持ち上げに失敗しました。2.1秒時点で約20.00 mm、途中の最大高さはそれぞれ20.03／20.67 mm。したがって許容誤差の差だけでも動的な不一致を説明できません。これはCPU上の単体デバッグ試験であり、CUDAやKitでは未検証です。精度下限を回避するための直接変更は通常設定として推奨しません。
