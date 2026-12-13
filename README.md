@@ -1,10 +1,44 @@
-# 高温ビレットの把持・冷却・収縮 PoC
+# 高温アルミビレット｜ソルバー比較ダッシュボード
 
-- [追加実測：実画面・軸方向操作・接触付き熱弾性・PhysX](docs/advanced-validation.md)
-- [リポジトリのミッション・共通ソルバー比較](docs/solver-matrix.md)
-- [Isaac Sim 6.2への移植と合否基準](docs/isaac-sim-6.2.md)
-- [アルミ円柱：冷却収縮による滑落とCSVからの3D再生](docs/aluminum-run.md)
+φ40 × 100 mmの円柱を基準に、**冷却 → 収縮 → 爪との接触変化 → 保持／滑落**のどこまで実際に解けたかを比較します。数字はモデル内の結果で、実機の落下時刻や安全判定には使えません。
 
+## 映像で比較
+
+各クリップの**中**で、同じ条件の対照を横並びにしています。クリップ同士では接触モデル・時間・再生速度が異なります。GIFはその場で見られ、MP4は開いて再生できます。
+
+| **MuJoCo CPU：3Dレンダー** | **MuJoCo Warp：測定データの模式再生** |
+|:---|:---|
+| <img src="media/cpu_compare.gif" alt="MuJoCo CPU：固定径、収縮、強い把持を並べた3D比較" width="430"> | <img src="media/warp_compare.gif" alt="MuJoCo Warp：固定径、収縮、締め増しの高さを測定時系列から並べて再生" width="430"> |
+| 固定径で保持／熱収縮で **42.504秒に20 mm下降**／**最初から強く把持**して保持。実計算した姿勢と温度を同じカメラで描画。[MP4](media/cpu_compare.mp4) ・ [元の試験](docs/aluminum-run.md) | 固定径で保持／熱収縮で **44.148秒に着地**／**途中の締め増し**で保持。CPU版Warp 3.12の1秒サンプルを補間。 [MP4](media/warp_compare.mp4) ・ [計測](results/advanced/mjwarp_isaac_real.json) |
+| **PhysX単体：測定データの模式再生** | **Newton VBD：測定データの模式再生** |
+| <img src="media/physx_pad.gif" alt="PhysX単体：直径変更なし、1 µm縮小、24 µm縮小の比較" width="430"> | <img src="media/newton_vbd.gif" alt="補正付きNewton VBD：加速冷却時の収縮ありと無荷重形状固定の比較" width="430"> |
+| 0／1 µmでは保持、24 µmの寸法ステップで落下。保持済みの状態から開始し、熱伝導は解いていない。遅くして再生。 [MP4](media/physx_pad.mp4) ・ [計測](results/advanced/physx_pad_1ms.json) | **補正付きVBD・熱時計128倍**。冷却条件を揃え、無荷重形状を変えると落下、固定すると保持。通常の落下時刻ではない。 [MP4](media/newton_vbd.mp4) ・ [計測](results/advanced/newton_vbd_acc.json) |
+
+## 検証の判定
+
+**✓ 確認**：その行の条件で再現。 **✗ 不成立**：実行したが狙った結果にならない。 **— 未検証**：実行していない、または実行環境で止まった。「確認」は実機や他バックエンドでの再現を保証しません。
+
+| 対象 | 確認できたこと | 不成立・未検証 |
+|:---|:---|:---|
+| **MuJoCo CPU** | ✓ 実際の衝突径を更新し、保持と滑落を比較。Linux GUIの開閉・昇降・軸移動、OpenUSDへの姿勢・温度・荷重反映も確認。 [ログ](results/advanced/mujoco_bridge_motion.json) | ✗ 限界の締め量では20 msの段差指令だと持ち上がらず、1 ms補間で成立。— macOSのGUIは未実行。 |
+| **MuJoCo Warp 3.12／4.1** | ✓ 爪との接触を**片側2点で近似**すると、加速なしの50秒で保持・滑落・締め増しを両版で再現。 [3.12](results/advanced/mjwarp_isaac_real.json) ・ [4.1](results/advanced/mjwarp_latest_real.json) | ✗ 元の円柱対箱のままでは限界条件で持ち上がらず、許容誤差を揃えても不成立。3世界のCPU計算は実時間未達。— CUDA未検証。 |
+| **PhysX単体（CPU）** | ✓ 子コライダーを作り直し、親の姿勢・速度を維持。24 µm縮小で保持解除、0／1 µmで保持。 [計測](results/advanced/physx_pad_1ms.json) | ✗ USDの半径属性だけでは衝突形状が更新されない。反力は刻みに強く依存し、定量的な把持力は未確認。 |
+| **Newton VBD／XPBD** | ✓ VBDで四面体と接触の実変化。重心並進を別に積分する補正付きでは、**加速冷却**で落下、無荷重形状の固定対照で保持。 [結果](results/advanced/newton_vbd_acc.json) | ✗ 無補正VBDは床を貫通。同条件のXPBDは四面体の接触ゲート不成立。— VBDの通常速度での長時間／GPU検証は未実行。 |
+| **3D熱弾性FEM** | ✓ 爪との法線接触を含む実変形。代表条件で **43.78秒**に静止摩擦による支持余裕がゼロ。 [結果](results/advanced/contact_fem.json) | — 準静的参照で、運動・滑落を解いていない。**落下映像なし**。 |
+| **Isaac Sim 6.2／RTX** | ✓ Kitの外で、操作→外部MuJoCo→表示用OpenUSDを実測。 [OpenUSD](results/advanced/usd_live_stage.json) | — **Isaac本体での物理・描画統合、RTX性能は未検証。映像なし**。本体の起動はEULA未同意で停止。 |
+
+### FEMの参照グラフ（動画ではありません）
+
+![対向2爪の法線力と静止摩擦の支持限界。標準条件は43.78秒で限界を下回り、径固定と増し締めは保持余裕あり](media/contact_fem.png)
+
+### 次に確認すること
+
+まずIsaac Sim 6.2に**外部MuJoCo CPU＋表示用OpenUSD**をつなぐ。Isaac側で接触を解く場合は、単体PhysXで確認した**子コライダーだけを更新する方式**を、把持力・刻み幅の対照つきで再検証する。[移植の合否基準](docs/isaac-sim-6.2.md) ・ [追加実測と再現コマンド](docs/advanced-validation.md) ・ [共通ソルバー比較](docs/solver-matrix.md) ・ [オリジナルのアルミ円柱試験](docs/aluminum-run.md)
+
+[クリップの元データと再生成手順](docs/dashboard-media.md)
+
+<details>
+<summary>セットアップ・操作・鋼ビレットの既存ガイド</summary>
 
 ロボットハンドで高温の鋼ビレットを閉じて持ち上げ、**把持荷重 → 接触熱抵抗 → 冷却 → 幅方向の収縮 → 把持荷重**を閉ループで計算する最小モデル。実機設備や安全審査の設計値ではなく、連成の成立と感度を見通すための試作です。
 
@@ -73,4 +107,4 @@ MUJOCO_GL=egl python render_thermal.py --seconds 30 --output runs/billet-thermal
 
 左の3Dはビレットの体積平均温度、右は爪間方向の接触帯と周辺の温度（2列の計算モデル）を、同じ固定の°Cスケールで表示します。爪はそれぞれモデル内の代表温度。局所の3次元温度場ではなく、灰色の輪郭や離れて見える隙間も寸法測定には使えません。`--case open_thermal` では同じ把持動作で接触熱伝達だけを止め、爪への熱移動が0になることを確認できます。これは実測による温度精度の検証ではありません。
 
-
+</details>
