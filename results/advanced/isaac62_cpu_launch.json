@@ -1,0 +1,5 @@
+{
+  "status": "blocked",
+  "device": "cpu",
+  "reason": "Kit did not start: NVIDIA Omniverse EULA not accepted."
+}

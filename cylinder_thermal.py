@@ -177,7 +177,7 @@ class CylinderThermal:
         b = t + 273.15
         return self.cfg.convection_w_m2k + emissivity*SIGMA*(a+b)*(a*a+b*b)
 
-    def _contacts(self, forces, angles):
+    def _contacts(self, forces, angles, overlaps):
         """Hertz line-contact footprint with a tunable lower bound on width.
 
         Pressure cap is a phenomenological spreading approximation, not a
@@ -187,16 +187,18 @@ class CylinderThermal:
         c, r = self.cfg, self.radius
         bands = np.zeros((2, c.sectors))
         area, proj, h, p = (np.zeros(2) for _ in range(4))
-        for j, (force, angle) in enumerate(zip(forces, angles)):
-            if force <= 0:
+        for j, (force, angle, overlap) in enumerate(zip(forces, angles, overlaps)):
+            if force <= 0 or overlap <= 0:
                 continue
-            b = max(sqrt(4*force*r / (pi*c.overlap_m*c.effective_modulus_pa)),
-                    force / (2*c.overlap_m*c.pressure_cap_pa))
+            b = max(sqrt(4*force*r / (pi*overlap*c.effective_modulus_pa)),
+                    force / (2*overlap*c.pressure_cap_pa))
             if b >= r:
-                raise ValueError("load outside the cylinder line-contact model")
+                # A vanishing axial interval cannot expose more than a half-arc.
+                # The pressure cap is only a footprint estimate near uncertain edge contact.
+                b = r*(1-1e-8)
             half = asin(b/r)
-            proj[j] = 2*b*c.overlap_m
-            area[j] = 2*r*half*c.overlap_m
+            proj[j] = 2*b*overlap
+            area[j] = 2*r*half*overlap
             p[j] = force / proj[j]
             if c.contact_enabled:
                 h[j] = min(c.h_max_w_m2k, c.h_ref_w_m2k*(p[j]/c.pressure_ref_pa)**c.pressure_exponent)
@@ -209,18 +211,22 @@ class CylinderThermal:
         return bands, area, proj, h, p
 
     def step(self, dt_s: float, left_n: float, right_n: float,
-             angles_rad: Pair = (pi, 0.0)) -> CylinderState:
+             angles_rad: Pair = (pi, 0.0), *, overlap_m: Pair | None = None) -> CylinderState:
         """Advance by dt_s, given interval-mean compressive loads and angles.
 
         Angles are in billet coordinates. Zero or tensile force uncovers that
         side. contact_enabled=False instead insulates a still-covered patch.
+        overlap_m optionally reduces each jaw footprint during axial motion.
         """
         if (len(angles_rad) != 2 or dt_s <= 0 or
                 not all(isfinite(x) for x in (dt_s, left_n, right_n, *angles_rad))):
             raise ValueError("expected positive dt, two finite forces and two finite angles")
         c, s, dt = self.cfg, self.state, dt_s
+        overlaps = np.asarray((c.overlap_m,c.overlap_m) if overlap_m is None else overlap_m, dtype=float)
+        if overlaps.shape != (2,) or not np.isfinite(overlaps).all() or (overlaps < 0).any() or (overlaps > c.overlap_m+1e-12).any():
+            raise ValueError("overlap_m must be a pair between zero and nominal pad overlap")
         forces = np.maximum(0.0, [left_n, right_n])
-        bands, area, proj, h, p = self._contacts(forces, angles_rad)
+        bands, area, proj, h, p = self._contacts(forces, angles_rad, overlaps)
         free = self.side_area - bands.sum(axis=0)
         if free.min() < -1e-14:
             raise ValueError("contact bands over-cover the cylinder")
@@ -272,7 +278,7 @@ class CylinderThermal:
             surface_c=_pair(local), jaw_c=_pair(jaws), diameter_m=c.diameter_m*scale,
             shrink_mm=1000*c.diameter_m*(1-scale), scale=scale,
             pressure_pa=_pair(p), area_m2=_pair(area), projected_area_m2=_pair(proj),
-            arc_width_m=_pair(area/c.overlap_m),
+            arc_width_m=_pair(np.divide(area, overlaps, out=np.zeros(2), where=overlaps>0)),
             asperity_area_estimate_m2=_pair(np.minimum(area, forces/c.asperity_hardness_pa)),
             conductance_w_m2k=_pair(h), resistance_k_w=_pair(r), heat_w=_pair(heat),
             contact_energy_j=_pair(s.contact_energy_j + dt*heat),
@@ -280,3 +286,4 @@ class CylinderThermal:
             energy_error_j=balance, profile_c=t, surface_profile_c=wall,
         )
         return self.state
+

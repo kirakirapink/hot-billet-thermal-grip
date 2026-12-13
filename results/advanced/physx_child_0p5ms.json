@@ -1,0 +1,276 @@
+{
+  "status": "executed",
+  "scope": "Standalone ovphysx CPU; NOT Isaac Sim. Shape recreation, not thermal deformation.",
+  "versions": {
+    "ovphysx": "0.8.1.45833638316",
+    "ovstage": "0.4.0.1794520352",
+    "physx-usd-schemas": "25.11.2.72696984",
+    "warp-lang": "1.19.0",
+    "numpy": "2.5.5"
+  },
+  "dt_s": 0.0005,
+  "stage_attachments_per_track": 1,
+  "parent": "/World/Billet",
+  "child": "/World/Billet/Body",
+  "support": {
+    "baseline": true,
+    "coarse_resize": true,
+    "recovered": true,
+    "settled": true,
+    "micrometre_gate": true,
+    "passed": true,
+    "rows": [
+      {
+        "shrink_um": 0.0,
+        "radial_scale": 1.0,
+        "scaled_radius_m": 0.02,
+        "z_before_edit_m": 0.023000000044703484,
+        "z_after_edit_m": 0.023000000044703484,
+        "position_jump_um": 0.0,
+        "orientation_quat_jump": 0.0,
+        "velocity_jump_m_s": 0.0,
+        "omega_jump_rad_s": 0.0,
+        "physics_center_m": 0.020000005140900612,
+        "measurement_range_um": 0.001862645149230957,
+        "xy_end_mm": [
+          -0.0013628049373437534,
+          -5.206040398775258e-05
+        ],
+        "measured_radius_loss_um": 0.0
+      },
+      {
+        "shrink_um": 600.0,
+        "radial_scale": 0.985,
+        "scaled_radius_m": 0.0197,
+        "z_before_edit_m": 0.020000005140900612,
+        "z_after_edit_m": 0.020000005140900612,
+        "position_jump_um": 0.0,
+        "orientation_quat_jump": 0.0,
+        "velocity_jump_m_s": 0.0,
+        "omega_jump_rad_s": 0.0,
+        "physics_center_m": 0.019700005650520325,
+        "measurement_range_um": 0.0,
+        "xy_end_mm": [
+          0.0003350698705162358,
+          -0.00010065465261277495
+        ],
+        "measured_radius_loss_um": 299.99949038028717
+      },
+      {
+        "shrink_um": 0.0,
+        "radial_scale": 1.0,
+        "scaled_radius_m": 0.02,
+        "z_before_edit_m": 0.019700005650520325,
+        "z_after_edit_m": 0.019700005650520325,
+        "position_jump_um": 0.0,
+        "orientation_quat_jump": 0.0,
+        "velocity_jump_m_s": 0.0,
+        "omega_jump_rad_s": 0.0,
+        "physics_center_m": 0.019999993965029716,
+        "measurement_range_um": 0.007450580596923828,
+        "xy_end_mm": [
+          1.8930801888927817,
+          -2.6097463079466365e-07
+        ],
+        "measured_radius_loss_um": 0.011175870895385742
+      },
+      {
+        "shrink_um": 24.0,
+        "radial_scale": 0.9994,
+        "scaled_radius_m": 0.019988,
+        "z_before_edit_m": 0.019999997690320015,
+        "z_after_edit_m": 0.019999997690320015,
+        "position_jump_um": 0.0,
+        "orientation_quat_jump": 0.0,
+        "velocity_jump_m_s": 0.0,
+        "omega_jump_rad_s": 0.0,
+        "physics_center_m": 0.01998799666762352,
+        "measurement_range_um": 0.005587935447692871,
+        "xy_end_mm": [
+          6.214509718120098,
+          9.589018645783653e-05
+        ],
+        "measured_radius_loss_um": 12.00847327709198
+      },
+      {
+        "shrink_um": 12.0,
+        "radial_scale": 0.9997,
+        "scaled_radius_m": 0.019994,
+        "z_before_edit_m": 0.01998799294233322,
+        "z_after_edit_m": 0.01998799294233322,
+        "position_jump_um": 0.0,
+        "orientation_quat_jump": 0.0,
+        "velocity_jump_m_s": 0.0,
+        "omega_jump_rad_s": 0.0,
+        "physics_center_m": 0.01999400369822979,
+        "measurement_range_um": 0.8419156074523926,
+        "xy_end_mm": [
+          7.292434573173523,
+          0.0022437905045080697
+        ],
+        "measured_radius_loss_um": 6.0014426708221436
+      },
+      {
+        "shrink_um": 0.0,
+        "radial_scale": 1.0,
+        "scaled_radius_m": 0.02,
+        "z_before_edit_m": 0.01999400183558464,
+        "z_after_edit_m": 0.01999400183558464,
+        "position_jump_um": 0.0,
+        "orientation_quat_jump": 0.0,
+        "velocity_jump_m_s": 0.0,
+        "omega_jump_rad_s": 0.0,
+        "physics_center_m": 0.020000005140900612,
+        "measurement_range_um": 0.005587935447692871,
+        "xy_end_mm": [
+          7.229877170175314,
+          0.005177064849704038
+        ],
+        "measured_radius_loss_um": 0.0
+      }
+    ]
+  },
+  "moving": [
+    {
+      "shrink_um": 0.0,
+      "radial_scale": 1.0,
+      "scaled_radius_m": 0.02,
+      "z_before_edit_m": 0.24603475630283356,
+      "z_after_edit_m": 0.24603475630283356,
+      "position_jump_um": 0.0,
+      "orientation_quat_jump": 0.0,
+      "velocity_jump_m_s": 0.0,
+      "omega_jump_rad_s": 0.0,
+      "velocity_before_m_s": [
+        0.029999999329447746,
+        0.03999999910593033,
+        -0.2962016761302948
+      ],
+      "omega_before_rad_s": [
+        0.0,
+        0.6102666258811951,
+        0.0
+      ],
+      "next_step_vertical_velocity_m_s": -0.30110689997673035,
+      "free_fall_velocity_error_m_s": 2.2384643554636957e-07
+    },
+    {
+      "shrink_um": 600.0,
+      "radial_scale": 0.985,
+      "scaled_radius_m": 0.0197,
+      "z_before_edit_m": 0.2378980964422226,
+      "z_after_edit_m": 0.2378980964422226,
+      "position_jump_um": 0.0,
+      "orientation_quat_jump": 0.0,
+      "velocity_jump_m_s": 0.0,
+      "omega_jump_rad_s": 0.0,
+      "velocity_before_m_s": [
+        0.029999999329447746,
+        0.03999999910593033,
+        -0.4973158538341522
+      ],
+      "omega_before_rad_s": [
+        0.0,
+        0.6096571087837219,
+        0.0
+      ],
+      "next_step_vertical_velocity_m_s": -0.502220869064331,
+      "free_fall_velocity_error_m_s": 1.5230178832502383e-08
+    },
+    {
+      "shrink_um": 0.0,
+      "radial_scale": 1.0,
+      "scaled_radius_m": 0.02,
+      "z_before_edit_m": 0.22563864290714264,
+      "z_after_edit_m": 0.22563864290714264,
+      "position_jump_um": 0.0,
+      "orientation_quat_jump": 0.0,
+      "velocity_jump_m_s": 0.0,
+      "omega_jump_rad_s": 0.0,
+      "velocity_before_m_s": [
+        0.029999999329447746,
+        0.03999999910593033,
+        -0.6984107494354248
+      ],
+      "omega_before_rad_s": [
+        0.0,
+        0.6090481877326965,
+        0.0
+      ],
+      "next_step_vertical_velocity_m_s": -0.7033154964447021,
+      "free_fall_velocity_error_m_s": 2.5299072265675543e-07
+    },
+    {
+      "shrink_um": 24.0,
+      "radial_scale": 0.9994,
+      "scaled_radius_m": 0.019988,
+      "z_before_edit_m": 0.2092568725347519,
+      "z_after_edit_m": 0.2092568725347519,
+      "position_jump_um": 0.0,
+      "orientation_quat_jump": 0.0,
+      "velocity_jump_m_s": 0.0,
+      "omega_jump_rad_s": 0.0,
+      "velocity_before_m_s": [
+        0.029999999329447746,
+        0.03999999910593033,
+        -0.8995053768157959
+      ],
+      "omega_before_rad_s": [
+        0.0,
+        0.6084388494491577,
+        0.0
+      ],
+      "next_step_vertical_velocity_m_s": -0.9044101238250732,
+      "free_fall_velocity_error_m_s": 2.5299072265675543e-07
+    },
+    {
+      "shrink_um": 12.0,
+      "radial_scale": 0.9997,
+      "scaled_radius_m": 0.019994,
+      "z_before_edit_m": 0.18875259160995483,
+      "z_after_edit_m": 0.18875259160995483,
+      "position_jump_um": 0.0,
+      "orientation_quat_jump": 0.0,
+      "velocity_jump_m_s": 0.0,
+      "omega_jump_rad_s": 0.0,
+      "velocity_before_m_s": [
+        0.029999999329447746,
+        0.03999999910593033,
+        -1.1006195545196533
+      ],
+      "omega_before_rad_s": [
+        0.0,
+        0.6078289151191711,
+        0.0
+      ],
+      "next_step_vertical_velocity_m_s": -1.105525255203247,
+      "free_fall_velocity_error_m_s": 7.006835937494946e-07
+    },
+    {
+      "shrink_um": 0.0,
+      "radial_scale": 1.0,
+      "scaled_radius_m": 0.02,
+      "z_before_edit_m": 0.16412512958049774,
+      "z_after_edit_m": 0.16412512958049774,
+      "position_jump_um": 0.0,
+      "orientation_quat_jump": 0.0,
+      "velocity_jump_m_s": 0.0,
+      "omega_jump_rad_s": 0.0,
+      "velocity_before_m_s": [
+        0.029999999329447746,
+        0.03999999910593033,
+        -1.301753282546997
+      ],
+      "omega_before_rad_s": [
+        0.0,
+        0.6072207093238831,
+        0.0
+      ],
+      "next_step_vertical_velocity_m_s": -1.3066589832305908,
+      "free_fall_velocity_error_m_s": 7.006835937494946e-07
+    }
+  ],
+  "continuous_at_edit": true,
+  "continued_free_fall": true,
+  "passed": true
+}

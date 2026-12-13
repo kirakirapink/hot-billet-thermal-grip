@@ -1,0 +1,63 @@
+{
+  "checkpoints": {
+    "held": {
+      "t_s": 5.000000000000004,
+      "command_gap_mm": 39.0,
+      "command_lift_mm": 80.0,
+      "command_reach_mm": -20.0,
+      "hand_axial_mm": -20.000000004583363,
+      "billet_axial_mm": -20.008256899242486,
+      "overlap_left_mm": 40.0,
+      "overlap_right_mm": 40.00000000000001,
+      "contact_left_j": 175.78090403267348,
+      "contact_right_j": 175.78686751872044,
+      "temp_c": 496.73368397063734,
+      "diam_requested_mm": 39.99608042076477,
+      "diam_collider_mm": 39.99609674200098,
+      "grip_gap_mm": 39.98775625202363,
+      "left_n": 44.45013288211289,
+      "right_n": 44.450230762736254,
+      "support_n": 0.0,
+      "height_mm": 99.9456655445584,
+      "slip_mm": 0.0358430402696841,
+      "energy_error_j": -2.0236257114447653e-11,
+      "frame_stddev": 61.0530120425577
+    },
+    "released": {
+      "t_s": 6.500000000000505,
+      "command_gap_mm": 64.0,
+      "command_lift_mm": 80.0,
+      "command_reach_mm": -20.0,
+      "hand_axial_mm": -20.000000000000007,
+      "billet_axial_mm": -20.006090427799514,
+      "overlap_left_mm": 0.0,
+      "overlap_right_mm": 0.0,
+      "contact_left_j": 177.15146272530626,
+      "contact_right_j": 177.15742463300663,
+      "temp_c": 496.01091194431154,
+      "diam_requested_mm": 39.995213094333174,
+      "diam_collider_mm": 39.99522453757026,
+      "grip_gap_mm": 64.0,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "support_n": 3.32845781041022,
+      "height_mm": 19.997217015383118,
+      "slip_mm": 80.00278298461683,
+      "energy_error_j": -2.205524651799351e-11,
+      "frame_stddev": 61.18908062818356
+    }
+  },
+  "timing": {
+    "render_stride": 2,
+    "wall_s": 5.493311864000134,
+    "simulated_s": 6.5,
+    "realtime_factor": 1.1832570516516814,
+    "physics_p95_ms": 12.259210999945935,
+    "draw_p95_ms": 23.3752378500526,
+    "drawn_frames": 162,
+    "frame_size": [
+      640,
+      384
+    ]
+  }
+}

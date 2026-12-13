@@ -1,0 +1,48 @@
+{
+  "newton": "1.6.1",
+  "warp": "1.17.0",
+  "device": "cpu",
+  "python": "3.12.16",
+  "runs": [
+    {
+      "case": "accelerated",
+      "status": "completed",
+      "failure": null,
+      "translation_projection": true,
+      "strains_updated": true,
+      "thermal_steps_after_2p1s": 128,
+      "dt_s": 0.001,
+      "iterations": 4,
+      "mass_kg": 0.3392920840997249,
+      "max_translation_correction_um": 647.9013896006296,
+      "first_held_s": 1.6400000000000001,
+      "peak_z_mm": 99.05337109067062,
+      "held_at_end": false,
+      "returned_to_table": true,
+      "max_abs_energy_error_j": 4.674802767112851e-10,
+      "wall_s": 19.268850531002045,
+      "block_p95_ms": 178.18488714996192,
+      "last": {
+        "t_s": 3.0,
+        "thermal_t_s": 117.2999999999938,
+        "center_x_mm": -7.895983659810212,
+        "center_y_mm": 0.18922975485591792,
+        "center_z_mm": 19.971123126183794,
+        "lift_mm": 80.0,
+        "gap_mm": 39.769999999999996,
+        "left_n": 0.0,
+        "right_n": 0.0,
+        "support_n": 4.4778744971379645,
+        "jaw_vertical_n": 0.0,
+        "temperature_c": 448.3672885744743,
+        "jaw_left_c": 437.58184306169386,
+        "jaw_right_c": 437.581833953152,
+        "into_jaws_j": 15.662488558726631,
+        "predicted_loss_um": 61.95925371063282,
+        "applied_rest_loss_um": 60.72604464451015,
+        "measured_mid_diameter_loss_um": 60.68527725875544,
+        "thermal_balance_error_j": 1.5279510989785194e-10
+      }
+    }
+  ]
+}

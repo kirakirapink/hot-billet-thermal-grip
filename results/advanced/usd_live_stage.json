@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "scope": "OpenUSD visual ingest, standalone CPU; no Kit physics",
+  "usd_version": [
+    0,
+    26,
+    5
+  ],
+  "frames": {
+    "250": {
+      "z_mm": 99.9456655445584,
+      "radius_mm": 19.998048371000493,
+      "temp_c": 496.73368397063734,
+      "jaw_normal_n": [
+        44.45013288211289,
+        44.450230762736254
+      ],
+      "sector_count": 32
+    },
+    "325": {
+      "z_mm": 19.997217015383118,
+      "radius_mm": 19.99761226878513,
+      "temp_c": 496.01091194431154,
+      "jaw_normal_n": [
+        0.0,
+        0.0
+      ],
+      "sector_count": 32
+    }
+  }
+}

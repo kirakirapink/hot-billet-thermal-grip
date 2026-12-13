@@ -1,0 +1,180 @@
+{
+  "status": "executed",
+  "scope": "standalone ovphysx, NOT Isaac Sim; one rigid shape on support; no jaws, heat or free strain",
+  "versions": {
+    "ovphysx": "0.8.1.45833638316",
+    "ovstage": "0.4.0.1794520352",
+    "physx-usd-schemas": "25.11.2.72696984",
+    "warp-lang": "1.19.0",
+    "numpy": "2.5.5"
+  },
+  "device": "cpu",
+  "shape": "Cylinder",
+  "dt": 0.0005,
+  "method": "radius",
+  "live": {
+    "baseline": true,
+    "coarse_resize": false,
+    "recovered": true,
+    "settled": true,
+    "micrometre_gate": false,
+    "passed": false,
+    "rows": [
+      {
+        "shrink_um": 0.0,
+        "stage_radius_m": 0.02,
+        "physics_center_m": 0.020000003278255463,
+        "measurement_range_um": 0.001862645149230957,
+        "pre_step_z_m": 0.023000000044703484,
+        "xy_end_mm": [
+          -0.0007210903731902363,
+          -5.2142308248903646e-05
+        ],
+        "measured_radius_loss_um": 0.0
+      },
+      {
+        "shrink_um": 600.0,
+        "stage_radius_m": 0.0197,
+        "physics_center_m": 0.020000003278255463,
+        "measurement_range_um": 0.0,
+        "pre_step_z_m": 0.020000003278255463,
+        "xy_end_mm": [
+          0.00019887805535745429,
+          -5.145050252508554e-05
+        ],
+        "measured_radius_loss_um": 0.0
+      },
+      {
+        "shrink_um": 0.0,
+        "stage_radius_m": 0.02,
+        "physics_center_m": 0.020000003278255463,
+        "measurement_range_um": 0.001862645149230957,
+        "pre_step_z_m": 0.020000003278255463,
+        "xy_end_mm": [
+          -0.0010418755209684605,
+          -5.213379594692924e-05
+        ],
+        "measured_radius_loss_um": 0.0
+      },
+      {
+        "shrink_um": 24.0,
+        "stage_radius_m": 0.019988,
+        "physics_center_m": 0.020000003278255463,
+        "measurement_range_um": 0.001862645149230957,
+        "pre_step_z_m": 0.020000003278255463,
+        "xy_end_mm": [
+          -0.0004140416933751112,
+          -5.206342734709324e-05
+        ],
+        "measured_radius_loss_um": 0.0
+      },
+      {
+        "shrink_um": 12.0,
+        "stage_radius_m": 0.019994,
+        "physics_center_m": 0.020000003278255463,
+        "measurement_range_um": 0.001862645149230957,
+        "pre_step_z_m": 0.020000003278255463,
+        "xy_end_mm": [
+          -0.0010757511290648836,
+          -5.2181619025759574e-05
+        ],
+        "measured_radius_loss_um": 0.0
+      },
+      {
+        "shrink_um": 0.0,
+        "stage_radius_m": 0.02,
+        "physics_center_m": 0.020000005140900612,
+        "measurement_range_um": 0.001862645149230957,
+        "pre_step_z_m": 0.020000005140900612,
+        "xy_end_mm": [
+          0.000349427267565261,
+          -5.2181643894755325e-05
+        ],
+        "measured_radius_loss_um": -0.001862645149230957
+      }
+    ]
+  },
+  "fresh": {
+    "baseline": true,
+    "coarse_resize": true,
+    "recovered": true,
+    "settled": true,
+    "micrometre_gate": true,
+    "passed": true,
+    "rows": [
+      {
+        "shrink_um": 0.0,
+        "stage_radius_m": 0.02,
+        "physics_center_m": 0.020000003278255463,
+        "measurement_range_um": 0.001862645149230957,
+        "pre_step_z_m": 0.023000000044703484,
+        "xy_end_mm": [
+          -0.0007210903731902363,
+          -5.2142308248903646e-05
+        ],
+        "measured_radius_loss_um": 0.0
+      },
+      {
+        "shrink_um": 600.0,
+        "stage_radius_m": 0.0197,
+        "physics_center_m": 0.019700005650520325,
+        "measurement_range_um": 0.001862645149230957,
+        "pre_step_z_m": 0.023000000044703484,
+        "xy_end_mm": [
+          -0.00021589409016087302,
+          -0.00038296303728202474
+        ],
+        "measured_radius_loss_um": 299.99762773513794
+      },
+      {
+        "shrink_um": 0.0,
+        "stage_radius_m": 0.02,
+        "physics_center_m": 0.020000003278255463,
+        "measurement_range_um": 0.001862645149230957,
+        "pre_step_z_m": 0.023000000044703484,
+        "xy_end_mm": [
+          -0.0007210903731902363,
+          -5.2142308248903646e-05
+        ],
+        "measured_radius_loss_um": 0.0
+      },
+      {
+        "shrink_um": 24.0,
+        "stage_radius_m": 0.019988,
+        "physics_center_m": 0.019987991079688072,
+        "measurement_range_um": 0.16577541828155518,
+        "pre_step_z_m": 0.023000000044703484,
+        "xy_end_mm": [
+          1.3430769322440028,
+          -4.446772550181777e-05
+        ],
+        "measured_radius_loss_um": 12.012198567390442
+      },
+      {
+        "shrink_um": 12.0,
+        "stage_radius_m": 0.019994,
+        "physics_center_m": 0.019994011148810387,
+        "measurement_range_um": 0.5979090929031372,
+        "pre_step_z_m": 0.023000000044703484,
+        "xy_end_mm": [
+          0.020033548935316503,
+          -0.0024807502541079884
+        ],
+        "measured_radius_loss_um": 5.992129445075989
+      },
+      {
+        "shrink_um": 0.0,
+        "stage_radius_m": 0.02,
+        "physics_center_m": 0.020000003278255463,
+        "measurement_range_um": 0.001862645149230957,
+        "pre_step_z_m": 0.023000000044703484,
+        "xy_end_mm": [
+          -0.0007210903731902363,
+          -5.2142308248903646e-05
+        ],
+        "measured_radius_loss_um": 0.0
+      }
+    ]
+  },
+  "passed": false
+}

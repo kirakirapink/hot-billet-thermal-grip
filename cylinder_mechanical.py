@@ -40,6 +40,7 @@ class CylinderState:
     tilt_rad: float  # axis skew in horizontal XY, +Y towards +X
     angles_rad: tuple[float, float]  # left and right, in material coordinates
     pitch_rad: float  # axis elevation above horizontal
+    reach_m: float = 0.0  # carriage translation parallel to nominal billet axis
 
     @property
     def diameter_m(self):
@@ -101,6 +102,7 @@ class CylinderRig:
         self._wrench = np.empty(6)
         self._free = int(m.joint("billet_free").qposadr[0])
         self._lift = int(m.joint("lift_z").qposadr[0])
+        self._reach = int(m.joint("reach_y").qposadr[0])
         self._jaws = [int(m.joint("jaw_"+side).qposadr[0]) for side in ("left","right")]
         self._body = m.body("billet").id
         self._drive = {m.actuator(i).name: i for i in range(m.nu)}
@@ -131,17 +133,21 @@ class CylinderRig:
         self.model, self.data = m, d
         self.diameter_m = diameter_m
 
-    def step(self, diameter_m=None, *, closure_cmd_m=None, lift_cmd_m=None):
+    def step(self, diameter_m=None, *, closure_cmd_m=None, lift_cmd_m=None, reach_cmd_m=None):
         """One interval; optional live inputs are actuator position targets."""
         if closure_cmd_m is not None and not -.002 <= closure_cmd_m <= .017:
             raise ValueError("closure command outside travel")
         if lift_cmd_m is not None and not 0 <= lift_cmd_m <= .120:
             raise ValueError("lift command outside travel")
+        if reach_cmd_m is not None and not -.080 <= reach_cmd_m <= .020:
+            raise ValueError("reach command outside travel")
         if diameter_m is not None and diameter_m != self.diameter_m:
             self._resize(diameter_m)
         m, d, ids = self.model, self.data, self._drive
         d.ctrl[ids["lift_cmd"]] = (self.lift_m * _ramp(d.time, 1.0, 1.8)
                                   if lift_cmd_m is None else lift_cmd_m)
+        if reach_cmd_m is not None:
+            d.ctrl[ids["reach_cmd"]] = reach_cmd_m
         d.ctrl[ids["close_left"]] = d.ctrl[ids["close_right"]] = (
             self.closure_m * _ramp(d.time, 0.2, 0.8)
             if closure_cmd_m is None else closure_cmd_m)
@@ -178,7 +184,7 @@ class CylinderRig:
         return CylinderState(
             d.time, loads[0], loads[1], float(gap), float(z), float(x), float(y),
             self.diameter_m, self.diameter_m, loads[2], lift, slip, self._roll,
-            atan2(yx, yy), angles, atan2(yz, hypot(yx, yy)),
+            atan2(yx, yy), angles, atan2(yz, hypot(yx, yy)), float(q[self._reach]),
         )
 
 
@@ -191,4 +197,5 @@ if __name__ == "__main__":
                   f"right={state.right_N:7.2f}N  gap={1000*state.gap_m:7.3f}mm  "
                   f"z={1000*state.z_m:7.3f}mm  slip={1000*state.slip_m:7.3f}mm  "
                   f"roll={state.roll_rad*180/pi:7.2f}deg")
+
 

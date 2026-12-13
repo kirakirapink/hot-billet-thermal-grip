@@ -1,0 +1,66 @@
+{
+  "warp_version": "1.17.0",
+  "mjwarp_version": "3.12.0",
+  "native_version": "3.12.0",
+  "device": "cpu",
+  "settings": {
+    "fixed_diameter_mm": 40.0,
+    "overtravel_um": 115.0,
+    "friction": 0.18,
+    "duration_s": 2.1
+  },
+  "runs": [
+    {
+      "backend": "native",
+      "imported_tolerance": 1e-10,
+      "override": null,
+      "effective_tolerance": 1e-10,
+      "final_z_mm": 99.91689695816086,
+      "peak_z_mm": 99.91867723791289,
+      "left_n": 10.270535790773737,
+      "right_n": 10.270769500336636,
+      "table_n": 0.0,
+      "max_solver_iterations": 17,
+      "at_least_80_iterations": 0
+    },
+    {
+      "backend": "native",
+      "imported_tolerance": 1e-10,
+      "override": 1e-06,
+      "effective_tolerance": 1e-06,
+      "final_z_mm": 19.99960444868537,
+      "peak_z_mm": 46.758710761355054,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "table_n": 3.328454584625317,
+      "max_solver_iterations": 19,
+      "at_least_80_iterations": 0
+    },
+    {
+      "backend": "mjwarp",
+      "imported_tolerance": 9.999999974752427e-07,
+      "override": 1e-10,
+      "effective_tolerance": 1.000000013351432e-10,
+      "final_z_mm": 19.99959908425808,
+      "peak_z_mm": 20.02554014325142,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "table_n": 3.328454852104187,
+      "max_solver_iterations": 19,
+      "at_least_80_iterations": 0
+    },
+    {
+      "backend": "mjwarp",
+      "imported_tolerance": 9.999999974752427e-07,
+      "override": null,
+      "effective_tolerance": 9.999999974752427e-07,
+      "final_z_mm": 19.99959908425808,
+      "peak_z_mm": 20.02613991498947,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "table_n": 3.3284547328948975,
+      "max_solver_iterations": 17,
+      "at_least_80_iterations": 0
+    }
+  ]
+}

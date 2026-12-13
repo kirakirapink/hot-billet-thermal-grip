@@ -1,0 +1,216 @@
+{
+  "controls": "G,D×16,W×16,Q×4,O",
+  "highest_billet": {
+    "t_s": 6.02,
+    "temp_c": 497.1,
+    "diameter_mm": 39.99654,
+    "left_n": 39.6,
+    "right_n": 39.27,
+    "z_mm": 96.02,
+    "lift_mm": 79.98,
+    "reach_mm": 0.0
+  },
+  "last": {
+    "t_s": 11.52,
+    "temp_c": 494.48,
+    "diameter_mm": 39.99339,
+    "left_n": 0.0,
+    "right_n": 0.0,
+    "z_mm": 20.0,
+    "lift_mm": 80.0,
+    "reach_mm": -20.0
+  },
+  "passed": true,
+  "rows": [
+    {
+      "t_s": 2.52,
+      "temp_c": 498.78,
+      "diameter_mm": 39.99855,
+      "left_n": 42.3,
+      "right_n": 42.3,
+      "z_mm": 26.36,
+      "lift_mm": 6.58,
+      "reach_mm": 0.0
+    },
+    {
+      "t_s": 3.02,
+      "temp_c": 498.54,
+      "diameter_mm": 39.99826,
+      "left_n": 46.43,
+      "right_n": 46.45,
+      "z_mm": 37.14,
+      "lift_mm": 17.88,
+      "reach_mm": 0.0
+    },
+    {
+      "t_s": 3.52,
+      "temp_c": 498.3,
+      "diameter_mm": 39.99798,
+      "left_n": 39.67,
+      "right_n": 39.35,
+      "z_mm": 48.43,
+      "lift_mm": 29.73,
+      "reach_mm": -0.0
+    },
+    {
+      "t_s": 4.02,
+      "temp_c": 498.06,
+      "diameter_mm": 39.99769,
+      "left_n": 46.47,
+      "right_n": 46.45,
+      "z_mm": 58.13,
+      "lift_mm": 39.98,
+      "reach_mm": -0.0
+    },
+    {
+      "t_s": 4.52,
+      "temp_c": 497.82,
+      "diameter_mm": 39.9974,
+      "left_n": 40.58,
+      "right_n": 40.81,
+      "z_mm": 68.55,
+      "lift_mm": 50.94,
+      "reach_mm": 0.0
+    },
+    {
+      "t_s": 5.02,
+      "temp_c": 497.58,
+      "diameter_mm": 39.99711,
+      "left_n": 46.4,
+      "right_n": 46.42,
+      "z_mm": 79.32,
+      "lift_mm": 62.23,
+      "reach_mm": -0.0
+    },
+    {
+      "t_s": 5.52,
+      "temp_c": 497.34,
+      "diameter_mm": 39.99682,
+      "left_n": 38.13,
+      "right_n": 38.13,
+      "z_mm": 91.28,
+      "lift_mm": 74.73,
+      "reach_mm": 0.0
+    },
+    {
+      "t_s": 6.02,
+      "temp_c": 497.1,
+      "diameter_mm": 39.99654,
+      "left_n": 39.6,
+      "right_n": 39.27,
+      "z_mm": 96.02,
+      "lift_mm": 79.98,
+      "reach_mm": 0.0
+    },
+    {
+      "t_s": 6.52,
+      "temp_c": 496.87,
+      "diameter_mm": 39.99625,
+      "left_n": 41.78,
+      "right_n": 41.63,
+      "z_mm": 95.54,
+      "lift_mm": 79.98,
+      "reach_mm": 0.0
+    },
+    {
+      "t_s": 7.02,
+      "temp_c": 496.63,
+      "diameter_mm": 39.99596,
+      "left_n": 46.14,
+      "right_n": 46.14,
+      "z_mm": 95.04,
+      "lift_mm": 79.98,
+      "reach_mm": 0.0
+    },
+    {
+      "t_s": 7.52,
+      "temp_c": 496.39,
+      "diameter_mm": 39.99568,
+      "left_n": 28.01,
+      "right_n": 26.18,
+      "z_mm": 94.52,
+      "lift_mm": 79.98,
+      "reach_mm": -5.0
+    },
+    {
+      "t_s": 8.02,
+      "temp_c": 496.15,
+      "diameter_mm": 39.99539,
+      "left_n": 28.0,
+      "right_n": 26.17,
+      "z_mm": 94.05,
+      "lift_mm": 79.98,
+      "reach_mm": -13.57
+    },
+    {
+      "t_s": 8.52,
+      "temp_c": 495.91,
+      "diameter_mm": 39.9951,
+      "left_n": 46.21,
+      "right_n": 46.21,
+      "z_mm": 93.62,
+      "lift_mm": 79.98,
+      "reach_mm": -20.0
+    },
+    {
+      "t_s": 9.02,
+      "temp_c": 495.67,
+      "diameter_mm": 39.99482,
+      "left_n": 46.22,
+      "right_n": 46.21,
+      "z_mm": 93.16,
+      "lift_mm": 79.98,
+      "reach_mm": -20.0
+    },
+    {
+      "t_s": 9.52,
+      "temp_c": 495.43,
+      "diameter_mm": 39.99453,
+      "left_n": 45.82,
+      "right_n": 45.82,
+      "z_mm": 92.7,
+      "lift_mm": 79.98,
+      "reach_mm": -20.0
+    },
+    {
+      "t_s": 10.02,
+      "temp_c": 495.2,
+      "diameter_mm": 39.99425,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "z_mm": 20.0,
+      "lift_mm": 80.0,
+      "reach_mm": -20.0
+    },
+    {
+      "t_s": 10.52,
+      "temp_c": 494.96,
+      "diameter_mm": 39.99396,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "z_mm": 20.0,
+      "lift_mm": 80.0,
+      "reach_mm": -20.0
+    },
+    {
+      "t_s": 11.02,
+      "temp_c": 494.72,
+      "diameter_mm": 39.99368,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "z_mm": 20.0,
+      "lift_mm": 80.0,
+      "reach_mm": -20.0
+    },
+    {
+      "t_s": 11.52,
+      "temp_c": 494.48,
+      "diameter_mm": 39.99339,
+      "left_n": 0.0,
+      "right_n": 0.0,
+      "z_mm": 20.0,
+      "lift_mm": 80.0,
+      "reach_mm": -20.0
+    }
+  ]
+}
