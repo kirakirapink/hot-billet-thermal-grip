@@ -1,2 +1,43 @@
-# hot-billet-thermal-grip
-MuJoCo prototype coupling frictional grip, thermal contact, cooling and billet contraction.
+# 高温ビレットの把持・冷却・収縮 PoC
+
+ロボットハンドで高温の鋼ビレットを閉じて持ち上げ、**把持荷重 → 接触熱抵抗 → 冷却 → 幅方向の収縮 → 把持荷重**を閉ループで計算する最小モデル。実機設備や安全審査の設計値ではなく、連成の成立と感度を見通すための試作です。
+
+## 実行
+
+Python 3.12（Apple Siliconではarm64版）と端末が必要。依存はMuJoCo本体のみ。NVIDIA GPU・XPBDは使いません。MuJoCoの剛体接触は標準のNewton方式（NVIDIAのNewtonプロジェクトとは別物）です。
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python simulate.py --seconds 30 --output runs
+```
+
+Macで画面付きにする場合は、MuJoCoのmacOS向けランチャーを使います。
+
+```sh
+mjpython simulate.py --case nominal --seconds 10 --view
+```
+
+Linuxの画面付き環境では `python` で同じコマンドを使えます。ヘッドレスLinuxでMP4を作る場合はFFmpegを入れ、`MUJOCO_GL=egl python render_demo.py`。計算だけならOpenGLは不要です。比較画像を再作成する場合は `python -m pip install -r requirements-plot.txt && python plot_results.py runs`。CSVには左右の力、熱抵抗、熱流、表面・中心・平均の温度、ビレット幅とリフト高さが入ります。
+
+## 何を計算しているか
+
+- **mechanical.py / assets/**：直交型の簡易搬送ロボット、左右対向二爪、自由なビレット。爪が閉じて実際の摩擦で持ち上げる。荷重は各爪とビレットのMuJoCo接触法線力を合計した値。ビレットの有効表面を温度で更新し、把持距離へ戻す。
+- **thermal.py**：高温の鋼ビレットを幅方向に離散化し、接触域とその周辺の温度を二列の有限体積モデルで計算し、列間の熱の広がりも近似する。左右の爪への熱流と空気への放熱を追跡する。閉ループには代表幅を使用。
+- 初期設定は鋼40×40×100 mm、1.248 kg、1000 °C、周囲25 °C。爪の幾何学的なパッド面積は片側1,200 mm²、熱モデルの有効接触面積は片側400 mm²（仮定）。材料定数や表面性状は鋼種・酸化スケール・温度に合わせて同定していない。
+- 各ケースは同じロボットで動かし、熱伝達だけを変更する。 `open_thermal` は**把持はするが接触熱流を無効**にした比較用（空中自由冷却とは異なる）。`high_resistance` は公称伝達率の0.25倍、`low_resistance` は4倍。 `--no-feedback` は熱計算を続けるが力学側の幅更新を切って比較する。
+
+`R_c=1/(h_c A)`。圧力は爪ごとの法線力を仮定した接触面積で割った値で、圧力に応じた `h_c` は経験式。熱抵抗が大きいほど通常は爪への熱流が減る。収縮は熱抵抗が直接起こすのではなく、**温度低下に対する熱ひずみ**。幅は初期の高温寸法を基準とし、幅方向の温度分布から線膨張の縮みを推定する。
+
+## 限界と次の検証
+
+幅の戻し込みは幾何学的な近似。局所の反り、熱応力、弾塑性変形、相変態、真の接触面積の成長は解いていません。フィードバックの荷重変化も爪の剛性・制御条件に依存します。VBDは機械変形の次候補で、**熱伝導・界面熱抵抗・熱ひずみは別途連成が必要**です。反りや熱応力が判断に必要なら、まず熱弾塑性FEMで計測と突き合わせます。
+
+実験では、爪の押付け荷重、接触時間、ビレット表面と爪裏面の温度を同期記録し、熱伝達率を同定した条件とは別の荷重・時間で冷却曲線を検証するのが次の一手。収縮の絶対値は検証前に現場判断へ使わないでください。
+
+- [MuJoCo Python API](https://mujoco.readthedocs.io/en/3.3.7/python.html)
+- [Newton VBD公式資料](https://newton-physics.github.io/newton/latest/solvers/vbd.html)
+
+[30秒のシミュレーション結果](docs/results.md) ・ [ソルバー選定メモ](docs/solver-notes.md)

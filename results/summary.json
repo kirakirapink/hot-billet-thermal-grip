@@ -1,0 +1,152 @@
+{
+  "mujoco": "3.3.7",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "geometric_feedback": true,
+  "thermal_stride": 10,
+  "nominal_thermal_parameters": {
+    "width_m": 0.04,
+    "height_m": 0.04,
+    "length_m": 0.1,
+    "mass_kg": 1.248,
+    "area_m2": 0.0004,
+    "cells": 21,
+    "initial_c": 1000.0,
+    "ambient_c": 25.0,
+    "jaw_initial_c": null,
+    "cp_j_kgk": 650.0,
+    "k_w_mk": 30.0,
+    "alpha_per_k": 1.4e-05,
+    "spreading_length_m": 0.01,
+    "jaw_capacity_j_k": 250.0,
+    "convection_w_m2k": 15.0,
+    "emissivity": 0.75,
+    "contact_enabled": true,
+    "h_ref_w_m2k": 5000.0,
+    "pressure_ref_pa": 1000000.0,
+    "pressure_exponent": 0.65,
+    "h_max_w_m2k": 50000.0
+  },
+  "runs": [
+    {
+      "case": "open_thermal",
+      "finished": true,
+      "simulated_s": 30.00000000001368,
+      "mean_c": 925.17701,
+      "center_c": 947.70835,
+      "mean_shrink_um": 41.90087,
+      "final_width_mm": 39.958099,
+      "patch_free_shrink_um": 32.12802,
+      "surface_c": [
+        936.482,
+        936.482
+      ],
+      "jaw_c": [
+        25.0,
+        25.0
+      ],
+      "interface_resistance_k_w": [
+        null,
+        null
+      ],
+      "heat_into_jaws_j": [
+        0.0,
+        0.0
+      ],
+      "peak_bilateral_n": 88.63437,
+      "final_min_grip_n": 86.30037,
+      "lift_mm": 79.83848,
+      "max_energy_error_j": 1e-09
+    },
+    {
+      "case": "high_resistance",
+      "finished": true,
+      "simulated_s": 30.00000000001368,
+      "mean_c": 914.60644,
+      "center_c": 933.28049,
+      "mean_shrink_um": 47.82039,
+      "final_width_mm": 39.95218,
+      "patch_free_shrink_um": 52.26683,
+      "surface_c": [
+        841.687,
+        841.687
+      ],
+      "jaw_c": [
+        43.493,
+        43.493
+      ],
+      "interface_resistance_k_w": [
+        5.431034,
+        5.431034
+      ],
+      "heat_into_jaws_j": [
+        4623.1521,
+        4623.1521
+      ],
+      "peak_bilateral_n": 88.63752,
+      "final_min_grip_n": 86.04231,
+      "lift_mm": 79.83848,
+      "max_energy_error_j": 0.0
+    },
+    {
+      "case": "nominal",
+      "finished": true,
+      "simulated_s": 30.00000000001368,
+      "mean_c": 892.77101,
+      "center_c": 903.33309,
+      "mean_shrink_um": 60.04823,
+      "final_width_mm": 39.939952,
+      "patch_free_shrink_um": 92.17741,
+      "surface_c": [
+        658.777,
+        658.777
+      ],
+      "jaw_c": [
+        81.791,
+        81.791
+      ],
+      "interface_resistance_k_w": [
+        1.363316,
+        1.363316
+      ],
+      "heat_into_jaws_j": [
+        14197.6317,
+        14197.6317
+      ],
+      "peak_bilateral_n": 88.64633,
+      "final_min_grip_n": 85.50862,
+      "lift_mm": 79.83847,
+      "max_energy_error_j": 1e-09
+    },
+    {
+      "case": "low_resistance",
+      "finished": true,
+      "simulated_s": 30.00000000001368,
+      "mean_c": 858.72592,
+      "center_c": 856.49493,
+      "mean_shrink_um": 79.11348,
+      "final_width_mm": 39.920887,
+      "patch_free_shrink_um": 149.45426,
+      "surface_c": [
+        409.598,
+        409.598
+      ],
+      "jaw_c": [
+        141.836,
+        141.836
+      ],
+      "interface_resistance_k_w": [
+        0.343024,
+        0.343024
+      ],
+      "heat_into_jaws_j": [
+        29208.9987,
+        29208.9987
+      ],
+      "peak_bilateral_n": 88.67431,
+      "final_min_grip_n": 84.67488,
+      "lift_mm": 79.83846,
+      "max_energy_error_j": 1e-09
+    }
+  ]
+}
