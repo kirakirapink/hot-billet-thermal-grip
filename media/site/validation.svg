@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 466" width="1000" height="466" role="img" aria-labelledby="title description">
+<title id="title">検証｜数値試験から運動・速度へ</title><desc id="description">自由収縮、固定爪での接触、動的保持、速度を別々に判定する。対照は径固定・熱収縮・途中の増し締め。</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3.5 L0 7 Z" fill="context-stroke"/></marker><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#46789a"/></marker><marker id="orange" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#b95026"/></marker><marker id="teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#166b60"/></marker></defs>
+<rect x="0" y="0" width="1000" height="466" rx="20" fill="#edf3f8"/>
+<text x="31" y="42" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="17" font-weight="750">02 / VALIDATION</text>
+<text x="30" y="83" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="34" font-weight="760">収縮・接触・運動・速度は別々に確かめる</text>
+<text x="31" y="117" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="19" font-weight="500">前段を通してから次へ。たとえば固定径で持ち上がらない試験は、熱による落下の判定に使わない。</text>
+<rect x="30" y="148" width="212" height="190" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<text x="47" y="178" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="16" font-weight="740">01</text>
+<circle cx="135" cy="222" r="30" fill="none" stroke="#475f73" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="135" cy="222" r="23" fill="#e98039" stroke="#b95026" stroke-width="2"/>
+<path d="M106 259 H164" fill="none" stroke="#46789a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 252 v 12" fill="none" stroke="#46789a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M164 252 v 12" fill="none" stroke="#46789a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="286" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="740">自由収縮</text>
+<text x="46" y="311" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="580">寸法が縮むか</text>
+<text x="46" y="328" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="13" font-weight="680">10 K 冷却 → 約12 µm</text>
+<path d="M249 236 H264" fill="none" stroke="#166b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="271" y="148" width="212" height="190" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<text x="288" y="178" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="16" font-weight="740">02</text>
+<rect x="333" y="197" width="12" height="50" rx="3" fill="#46789a"/>
+<rect x="407" y="197" width="12" height="50" rx="3" fill="#46789a"/>
+<circle cx="376" cy="222" r="26" fill="#e98039" stroke="#b95026" stroke-width="2"/>
+<path d="M347 188 H405" fill="none" stroke="#46789a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="287" y="286" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="740">固定爪</text>
+<text x="287" y="311" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="580">接触が消えるか</text>
+<text x="287" y="328" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="13" font-weight="680">39.995 mmの隙間</text>
+<path d="M490 236 H505" fill="none" stroke="#166b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="512" y="148" width="212" height="190" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<text x="529" y="178" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="16" font-weight="740">03</text>
+<rect x="571" y="191" width="13" height="57" rx="3" fill="#46789a"/>
+<rect x="650" y="191" width="13" height="57" rx="3" fill="#46789a"/>
+<circle cx="617" cy="219" r="31" fill="none" stroke="#c6d6e3" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="617" cy="240" r="23" fill="#e98039" stroke="#b95026" stroke-width="2"/>
+<path d="M671 205 v 42" fill="none" stroke="#b95026" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<text x="528" y="286" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="740">搬送・保持</text>
+<text x="528" y="311" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="580">対照で挙動が変わるか</text>
+<text x="528" y="328" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="13" font-weight="680">保持 → 滑り → 着地</text>
+<path d="M731 236 H746" fill="none" stroke="#166b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="753" y="148" width="212" height="190" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<text x="770" y="178" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="16" font-weight="740">04</text>
+<circle cx="858" cy="222" r="30" fill="none" stroke="#46789a" stroke-width="2"/>
+<path d="M858 204 V222 l 12 8" fill="none" stroke="#166b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="858" cy="222" r="3" fill="#166b60"/>
+<text x="769" y="286" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" font-weight="740">実行時間</text>
+<text x="769" y="311" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="580">操作に間に合うか</text>
+<text x="769" y="328" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="13" font-weight="680">20 ms周期・p95</text>
+<text x="32" y="378" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="20" font-weight="730">動的試験の対照：同じ動作で、変える条件を絞る</text>
+<rect x="30" y="399" width="305" height="43" rx="9" fill="#e4edf6"/>
+<text x="48" y="426" text-anchor="start" fill="#46789a" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="19" font-weight="720">A  固定径</text>
+<rect x="346" y="399" width="305" height="43" rx="9" fill="#fceadd"/>
+<text x="364" y="426" text-anchor="start" fill="#b95026" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="19" font-weight="720">B  熱収縮あり</text>
+<rect x="662" y="399" width="305" height="43" rx="9" fill="#deeee9"/>
+<text x="680" y="426" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="19" font-weight="720">C  収縮＋締め増し</text>
+</svg>

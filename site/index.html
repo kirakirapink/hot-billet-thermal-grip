@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f1f5f9">
+  <title>高温アルミビレットの把持｜熱収縮と滑落の検証</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a href="#main" class="skip">本文へ移動</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="ビレット把持試験、先頭へ">
+      <svg viewBox="0 0 42 38" width="42" height="38" aria-hidden="true">
+        <path d="M3 29V6h36v23" fill="none" stroke="#487da6" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M21 0v8" stroke="#18354d" stroke-width="8"/>
+        <circle cx="21" cy="23" r="11" fill="#ef883b"/>
+        <path d="M21 23h8" stroke="#8b4016" stroke-width="2"/>
+      </svg>
+      BILLET <span>/</span> GRIP
+    </a>
+    <nav aria-label="ページ内">
+      <a href="#purpose">目的</a><a href="#validation">検証方法</a><a href="#evidence">結果比較</a><a href="#map">資料・再現</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section id="cpu" class="hero" aria-labelledby="title">
+    <div>
+      <div class="eyebrow">THERMAL CONTACT <span>/</span> 01</div>
+      <h1 id="title">冷えると、なぜ<br>平爪から滑り落ちる？</h1>
+      <p>高温のアルミ円柱をつかみ、同じ位置で保持する。直径が縮むと爪の押す力が弱まり、摩擦で自重を支えられなくなるかを調べました。</p>
+      <a class="button" href="#validation">どう確かめたか <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="screen">
+      <figcaption><strong>MuJoCo CPU</strong><span>計算姿勢の3D再生</span></figcaption>
+      <video aria-label="左は直径固定、中央は収縮、右は初めから強く把持。中央だけが滑落する。" src="../media/cpu_compare.mp4" controls muted playsinline loop preload="auto"></video>
+      <div class="links"><a href="../media/cpu_compare.gif">GIF</a><a href="../media/cpu_compare.mp4">MP4</a><a href="../docs/aluminum-run.md">試験条件</a></div>
+    </figure>
+  </section>
+  <dl class="metrics" aria-label="MuJoCo CPUの熱収縮あり、片爪115マイクロメートルでの計算結果">
+    <div><dt>最初に1 mm滑った時刻</dt><dd>42.353 <small>s</small></dd></div>
+    <div><dt>最高点から20 mm下降</dt><dd>42.504 <small>s</small></dd></div>
+    <div><dt>20 mm下降時の直径減少</dt><dd>23.8 <small>µm</small></dd></div>
+  </dl>
+  <p class="note">基準試験は片爪115 µm、摩擦係数0.18、熱更新20 ms。時刻は計算開始からの経過時間で、着地時刻ではありません。実機の許容値や安全判定には使えません。</p>
+
+  <section id="purpose" class="section" aria-labelledby="purpose-title">
+    <h2 id="purpose-title">目的<span>冷却の影響を切り分ける</span></h2>
+    <a class="diagram" href="../media/site/purpose.svg" aria-label="把持から冷却・収縮・滑落までの図を開く">
+      <img width="1000" height="457" src="../media/site/purpose.svg" alt="φ40×100 mmのアルミ円柱と鉄爪は初期500℃、周囲25℃。荷重が伝熱を変え、冷却による径の縮小が次の接触に影響する。">
+    </a>
+    <p>この条件では円柱と爪が同じ温度から始まるため、冷却の主因は空気への対流と放射です。爪との接触熱抵抗は、両者に温度差があるときの熱の流れやすさを決めます。</p>
+  </section>
+
+  <section id="validation" class="section" aria-labelledby="validation-title">
+    <h2 id="validation-title">検証方法<span>単体試験から把持試験へ</span></h2>
+    <a class="diagram" href="../media/site/validation.svg" aria-label="検証の4段階と対照条件の図を開く">
+      <img width="1000" height="466" src="../media/site/validation.svg" alt="自由収縮、固定爪での接触、搬送と保持、処理時間を順に確認。直径固定でつかめることを先に確かめる。">
+    </a>
+    <h3>基準試験の90秒後を比較</h3>
+    <p>初期の接触位置を越えて片爪をどれだけ閉じるかを「押し込み」とします。AとBでは温度をどちらも計算し、収縮を衝突形状に戻すかだけを変えました。</p>
+    <table>
+      <thead><tr><th>条件</th><th>押し込み</th><th>中心高さ</th><th>判定</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A　直径固定</th><td>115 µm</td><td>99.9 mm</td><td class="ok">保持</td></tr>
+        <tr><th scope="row">B　熱収縮あり</th><td>115 µm</td><td>20.0 mm</td><td class="fail">滑落</td></tr>
+        <tr><th scope="row">C　熱収縮あり</th><td>500 µm</td><td>99.6 mm</td><td class="ok">保持</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Cは初めから強く把持する条件です。Warp版の「途中で締め増し」とは異なります。熱更新を20 msから10 msに変えると、Bの20 mm下降は約42.5秒から約41.0秒に変わりました。</p>
+    <div class="links"><a href="../docs/verification-protocol.md">検証手順と合否基準</a><a href="../docs/aluminum-method.md">数式と仮定</a><a href="../docs/aluminum-run.md">対照試験の詳細</a><a href="#cpu">基準映像に戻る ↑</a></div>
+  </section>
+
+  <section id="evidence" class="section" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">結果比較<span>何を解き、何を確認できたか</span></h2>
+    <p>映像内では同じ時刻の対照を並べました。映像どうしは接触モデル、再生速度、判定基準が異なります。秒数を直接比べて優劣を決めることはできません。</p>
+    <div class="grid">
+      <article>
+        <div class="kind">CPU · 2点接触の近似</div>
+        <h3>MuJoCo Warp <small>3.12 / 4.1</small></h3>
+        <video src="../media/warp_compare.mp4" aria-label="Warp 3.12の高さの模式再生。直径固定と途中の締め増しは保持。熱収縮のみで落下。" controls muted playsinline loop preload="metadata"></video>
+        <p><b>44.148秒に着地。</b> 両版で片爪2点の接触に変えると、収縮させた条件だけが落下。径が15 µm縮んだ時点で押し込みを115から160 µmに増やすと保持しました。</p>
+        <p class="note">元の円柱対箱では固定径でも持ち上がりません。映像は3.12の1秒間隔の記録を補間。着地時刻は計算ログの値です。CUDAは未検証です。</p>
+        <div class="links"><a href="../media/warp_compare.gif">GIF</a><a href="../media/warp_compare.mp4">MP4</a><a href="../results/advanced/mjwarp_isaac_real.json">3.12の記録</a><a href="../results/advanced/mjwarp_latest_real.json">4.1の記録</a></div>
+      </article>
+      <article>
+        <div class="kind">CPU · 直径を外部から変更</div>
+        <h3>PhysX <small>単体</small></h3>
+        <video src="../media/physx_pad.mp4" aria-label="PhysX単体の模式再生。縮小なしと1マイクロメートルは保持、24マイクロメートルでは落下。" controls muted playsinline loop preload="metadata"></video>
+        <p><b>24 µmの縮小で落下。</b> 保持済みの円柱で、親の剛体の位置・速度を保ち、接触判定用の子形状だけを作り直しました。変更なしと1 µm縮小では保持しました。</p>
+        <p class="note">熱伝導は計算していません。USDの半径属性を変えるだけでは接触が更新されず、反力は時間刻みに敏感でした。映像は観測値を補間した1/10速再生です。</p>
+        <div class="links"><a href="../media/physx_pad.gif">GIF</a><a href="../media/physx_pad.mp4">MP4</a><a href="../results/advanced/physx_pad_1ms.json">1 msの記録</a></div>
+      </article>
+      <article>
+        <div class="kind">CPU · 重心補正あり・熱時計128倍</div>
+        <h3>Newton <small>VBD / XPBD</small></h3>
+        <video src="../media/newton_vbd.mp4" aria-label="補正付きVBDの模式再生。冷却中に無荷重形状を縮めると落下、固定だと保持。" controls muted playsinline loop preload="metadata"></video>
+        <p><b>補正付きVBDで、収縮ありのみ落下。</b> 重心の並進を別に計算し、2.10秒以降の熱計算を128倍進めました。無荷重形状を変えない対照では保持しました。</p>
+        <p class="note">無補正VBDでは床を貫通。XPBDでは四面体の接触試験が成立しませんでした。映像は断面の模式再生で、通常の冷却速度での落下時刻は未検証です。</p>
+        <div class="links"><a href="../media/newton_vbd.gif">GIF</a><a href="../media/newton_vbd.mp4">MP4</a><a href="../results/advanced/newton_vbd_acc.json">加速試験</a><a href="../media/data/newton_accelerated_fixed.csv.gz">固定対照</a></div>
+      </article>
+      <article>
+        <div class="kind">準静的な参照解 · グラフ</div>
+        <h3>3D熱弾性FEM</h3>
+        <a href="../media/contact_fem.png"><img src="../media/contact_fem.png" alt="左右の法線荷重から求めた静止摩擦の支持限界。標準条件は約43.78秒で限界を下回る。"></a>
+        <p><b>43.78秒で静止摩擦の支持余裕がゼロ。</b> 熱変形と爪の法線接触から、摩擦係数×左右法線力の和が重量を下回る時点を求めました。</p>
+        <p class="note">並進や回転を追跡する計算ではないため、これは滑落時刻でも着地時刻でもありません。</p>
+        <div class="links"><a href="../media/contact_fem.svg">グラフを拡大</a><a href="../results/advanced/contact_fem.json">接触計算の記録</a></div>
+      </article>
+    </div>
+    <aside>
+      <h3>Isaac Sim 6.2 / RTX <small>統合は未検証</small></h3>
+      <p>Kitの外で、操作指令からMuJoCoの計算を経て、姿勢・温度・荷重をOpenUSDへ渡すところまで確認しました。Isaac Sim本体は使用許諾への同意前に停止し、内部での物理・描画統合とRTX性能は確認していません。</p>
+      <div class="links"><a href="../docs/isaac-sim-6.2.md">移植の合格条件</a><a href="../docs/advanced-validation.md">試験記録</a></div>
+    </aside>
+  </section>
+
+  <section id="map" class="section" aria-labelledby="map-title">
+    <h2 id="map-title">資料・再現<span>リポジトリの読み方</span></h2>
+    <a class="diagram" href="../media/site/reading-map.svg" aria-label="資料の配置図を開く">
+      <img src="../media/site/reading-map.svg" width="1000" height="387" alt="READMEは結果、docsとresultsは方法と計測、benchmarksとassetsは再現、isaac-sim-6.2.mdは移植の指針。">
+    </a>
+    <div class="links"><a href="../docs/index.md">資料の総合目次</a><a href="../docs/verification-protocol.md">検証手順と合否基準</a></div>
+    <div class="paths">
+      <a href="../README.md">全体を見る<small>README.md</small></a>
+      <a href="../docs/advanced-validation.md">数値の根拠を追う<small>advanced-validation.md</small></a>
+      <a href="../docs/dashboard-media.md">映像を再生成する<small>dashboard-media.md</small></a>
+      <a href="../docs/isaac-sim-6.2.md">Isaac Simで試す<small>isaac-sim-6.2.md</small></a>
+    </div>
+    <details>
+      <summary>基準試験を手元で実行する</summary>
+      <p>Python 3.12と端末を使います。リポジトリ直下で実行してください。下はmacOS・Linux用です。</p>
+      <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python simulate_aluminum.py --seconds 90 --output runs/aluminum</code></pre>
+      <div class="links"><a href="../docs/aluminum-run.md">結果の読み方</a><a href="../docs/mjwarp-line.md">Warp版</a><a href="../docs/solver-matrix.md">各モデルの接触試験</a></div>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><span>高温アルミビレット把持試験 / シミュレーション結果</span><a href="#top">先頭へ ↑</a></footer>
+<script>
+  // Keep the other experiments opt-in. The page also works without JavaScript.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelector('#cpu video').play().catch(function () {});
+  }
+</script>
+</body>
+</html>

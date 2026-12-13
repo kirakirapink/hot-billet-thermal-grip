@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 457" width="1000" height="457" role="img" aria-labelledby="title description">
+<title id="title">目的｜冷却で変わる把持</title><desc id="description">円柱を掴んでから冷えた時、径・反力・摩擦支持がどう変わるかを追う。縮みと隙間は模式的な強調。</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3.5 L0 7 Z" fill="context-stroke"/></marker><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#46789a"/></marker><marker id="orange" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#b95026"/></marker><marker id="teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#166b60"/></marker></defs>
+<rect x="0" y="0" width="1000" height="457" rx="20" fill="#edf3f8"/>
+<text x="31" y="42" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="17" font-weight="750">01 / PURPOSE</text>
+<text x="30" y="83" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="34" font-weight="760">冷えたから落ちるのか、最初から掴めないのか</text>
+<text x="31" y="117" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="19" font-weight="500">アルミ円柱 φ40 × 100 mm ｜ 標準例：ビレット・爪 500 ℃、周囲 25 ℃</text>
+<rect x="30" y="145" width="212" height="225" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<text x="45" y="177" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="760">01</text>
+<text x="136" y="319" text-anchor="middle" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="26" font-weight="760">掴む</text>
+<text x="136" y="346" text-anchor="middle" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="550">法線力で支える</text>
+<rect x="81" y="207" width="15" height="78" rx="3" fill="#46789a"/>
+<rect x="176" y="207" width="15" height="78" rx="3" fill="#46789a"/>
+<circle cx="136" cy="246" r="39" fill="#e98039" stroke="#b95026" stroke-width="2"/>
+<path d="M42 246 H77" fill="none" stroke="#46789a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M229 246 H196" fill="none" stroke="#46789a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M249 246 H264" fill="none" stroke="#166b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="271" y="145" width="212" height="225" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<text x="286" y="177" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="760">02</text>
+<text x="377" y="319" text-anchor="middle" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="26" font-weight="760">冷える</text>
+<text x="377" y="346" text-anchor="middle" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="550">空気・爪に熱が移る</text>
+<rect x="322" y="207" width="15" height="78" rx="3" fill="#46789a"/>
+<rect x="417" y="207" width="15" height="78" rx="3" fill="#46789a"/>
+<circle cx="377" cy="246" r="38" fill="#e98039" stroke="#b95026" stroke-width="2"/>
+<path d="M354 205 q 8 -7 0 -15 q -8 -6 0 -14" fill="none" stroke="#b95026" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M377 205 q 8 -7 0 -15 q -8 -6 0 -14" fill="none" stroke="#b95026" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M400 205 q 8 -7 0 -15 q -8 -6 0 -14" fill="none" stroke="#b95026" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M490 246 H505" fill="none" stroke="#166b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="512" y="145" width="212" height="225" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<text x="527" y="177" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="760">03</text>
+<text x="618" y="319" text-anchor="middle" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="26" font-weight="760">径が縮む</text>
+<text x="618" y="346" text-anchor="middle" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="550">爪の位置が同じでも</text>
+<rect x="563" y="207" width="15" height="78" rx="3" fill="#46789a"/>
+<rect x="658" y="207" width="15" height="78" rx="3" fill="#46789a"/>
+<circle cx="618" cy="246" r="39" fill="none" stroke="#475f73" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="618" cy="246" r="32" fill="#e98039" stroke="#b95026" stroke-width="2"/>
+<path d="M582 294 H654" fill="none" stroke="#46789a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="618" y="362" text-anchor="middle" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="12" font-weight="540">縮み・すき間は強調</text>
+<path d="M731 246 H746" fill="none" stroke="#166b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="753" y="145" width="212" height="225" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<text x="768" y="177" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="760">04</text>
+<text x="859" y="319" text-anchor="middle" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="26" font-weight="760">滑り・落下</text>
+<text x="859" y="346" text-anchor="middle" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="15" font-weight="550">摩擦で支えきれない</text>
+<rect x="804" y="207" width="15" height="78" rx="3" fill="#46789a"/>
+<rect x="899" y="207" width="15" height="78" rx="3" fill="#46789a"/>
+<circle cx="859" cy="246" r="38" fill="none" stroke="#c6d6e3" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="859" cy="266" r="31" fill="#e98039" stroke="#b95026" stroke-width="2"/>
+<path d="M930 224 V291" fill="none" stroke="#b95026" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<rect x="30" y="390" width="937" height="44" rx="9" fill="#deeee9"/>
+<text x="48" y="418" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="20" font-weight="730">閉ループ　接触荷重 → 伝熱 → 温度・収縮 → 衝突径・変形 → 次の接触荷重</text>
+</svg>

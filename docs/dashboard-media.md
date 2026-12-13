@@ -1,5 +1,7 @@
 # ダッシュボードの比較映像：元データと再生成
 
+[トップ](../README.md) · [資料の案内](index.md) · [検証の手順](verification-protocol.md)
+
 映像はシミュレーションの結果です。実機の撮影ではありません。同じ行のパネルは共通の時刻で評価しますが、行どうしではモデル条件・時間窓・再生倍率が異なります。
 
 | クリップ | 描画した量 | 描画していない量・注意 |
@@ -40,3 +42,4 @@ MuJoCo CPUは、同じアルミ円柱の標準3条件を計算してから描画
 python simulate_aluminum.py --seconds 90 --output runs/aluminum
 MUJOCO_GL=egl python -m benchmarks.render_cpu_dashboard runs/aluminum --out media/cpu_compare
 ```
+

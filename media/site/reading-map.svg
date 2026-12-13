@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 387" width="1000" height="387" role="img" aria-labelledby="title description">
+<title id="title">資料マップ｜目的から再現、移植へ</title><desc id="description">レポートは docs、比較映像は media、元の計測は results、再実行するコードは benchmarks、入力形状は assets。</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3.5 L0 7 Z" fill="context-stroke"/></marker><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#46789a"/></marker><marker id="orange" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#b95026"/></marker><marker id="teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#166b60"/></marker></defs>
+<rect x="0" y="0" width="1000" height="387" rx="20" fill="#edf3f8"/>
+<text x="31" y="42" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="17" font-weight="750">03 / REPOSITORY MAP</text>
+<text x="30" y="83" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="34" font-weight="760">知りたいことから資料を選ぶ</text>
+<text x="31" y="117" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="19" font-weight="500">読む順に固定しない。根拠・再現・次の判断へ、それぞれの入口から移動できる。</text>
+<rect x="30" y="145" width="212" height="169" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<rect x="44" y="162" width="38" height="30" rx="6" fill="#deeee9"/>
+<text x="63" y="183" text-anchor="middle" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="16" font-weight="750">01</text>
+<text x="45" y="225" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="21" font-weight="760">まず結果</text>
+<text x="45" y="253" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="14" font-weight="650">README</text>
+<text x="45" y="285" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="14" font-weight="500">判定と同期映像</text>
+<path d="M249 226 H264" fill="none" stroke="#166b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="271" y="145" width="212" height="169" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<rect x="285" y="162" width="38" height="30" rx="6" fill="#deeee9"/>
+<text x="304" y="183" text-anchor="middle" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="16" font-weight="750">02</text>
+<text x="286" y="225" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="21" font-weight="760">方法と根拠</text>
+<text x="286" y="253" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="14" font-weight="650">docs/ · results/</text>
+<text x="286" y="285" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="14" font-weight="500">検証条件・値・限界</text>
+<path d="M490 226 H505" fill="none" stroke="#166b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="512" y="145" width="212" height="169" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<rect x="526" y="162" width="38" height="30" rx="6" fill="#deeee9"/>
+<text x="545" y="183" text-anchor="middle" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="16" font-weight="750">03</text>
+<text x="527" y="225" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="21" font-weight="760">同じ試験を再現</text>
+<text x="527" y="253" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="14" font-weight="650">benchmarks/ · assets/</text>
+<text x="527" y="285" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="14" font-weight="500">実行コード・入力モデル</text>
+<path d="M731 226 H746" fill="none" stroke="#166b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="753" y="145" width="212" height="169" rx="13" fill="#ffffff" stroke="#c6d6e3" stroke-width="1.5"/>
+<rect x="767" y="162" width="38" height="30" rx="6" fill="#deeee9"/>
+<text x="786" y="183" text-anchor="middle" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="16" font-weight="750">04</text>
+<text x="768" y="225" text-anchor="start" fill="#102c43" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="21" font-weight="760">Isaac Simへ移植</text>
+<text x="768" y="253" text-anchor="start" fill="#166b60" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="14" font-weight="650">docs/isaac-sim-6.2.md</text>
+<text x="768" y="285" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="14" font-weight="500">次の試験と合格条件</text>
+<text x="31" y="354" text-anchor="start" fill="#475f73" font-family="'Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="17" font-weight="600">media/ ＝ 見るための映像  •  results/ ＝ 根拠となる計測  •  site/ ＝ クローンで開く閲覧用ページ</text>
+</svg>

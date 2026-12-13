@@ -1,6 +1,14 @@
 # 高温アルミビレット｜ソルバー比較ダッシュボード
 
-φ40 × 100 mmの円柱を基準に、**冷却 → 収縮 → 爪との接触変化 → 保持／滑落**のどこまで実際に解けたかを比較します。数字はモデル内の結果で、実機の落下時刻や安全判定には使えません。
+[目的](#目的) · [映像](#映像で比較) · [検証方法](#検証方法) · [判定](#検証の判定) · [資料マップ](#資料マップ)
+
+## 目的
+
+高温のビレットを搬送しながら、**爪の開閉・形状・ロボットの動きを変えたときに、冷却と収縮が保持をどう変えるか**を検証する。最終用途はIsaac Sim 6.2上での操作中の評価です。
+
+![加熱アルミ円柱を掴む、空気と爪に熱が移る、径が縮む、摩擦で支えきれない場合に滑る。荷重と伝熱・収縮は閉ループ。](media/site/purpose.svg)
+
+各数値はモデル内の結果で、実機の落下時刻や安全判定には使えません。
 
 ## 映像で比較
 
@@ -13,6 +21,12 @@
 | **PhysX単体：測定データの模式再生** | **Newton VBD：測定データの模式再生** |
 | <img src="media/physx_pad.gif" alt="PhysX単体：直径変更なし、1 µm縮小、24 µm縮小の比較" width="430"> | <img src="media/newton_vbd.gif" alt="補正付きNewton VBD：加速冷却時の収縮ありと無荷重形状固定の比較" width="430"> |
 | 0／1 µmでは保持、24 µmの寸法ステップで落下。保持済みの状態から開始し、熱伝導は解いていない。遅くして再生。 [MP4](media/physx_pad.mp4) ・ [計測](results/advanced/physx_pad_1ms.json) | **補正付きVBD・熱時計128倍**。冷却条件を揃え、無荷重形状を変えると落下、固定すると保持。通常の落下時刻ではない。 [MP4](media/newton_vbd.mp4) ・ [計測](results/advanced/newton_vbd_acc.json) |
+
+## 検証方法
+
+![自由収縮、固定爪の接触、搬送・保持、操作と速度を順に確認。固定径・熱収縮・締め増しを対照にする。](media/site/validation.svg)
+
+[入力、観測値、判定の違いを見る](docs/verification-protocol.md)
 
 ## 検証の判定
 
@@ -35,7 +49,18 @@
 
 まずIsaac Sim 6.2に**外部MuJoCo CPU＋表示用OpenUSD**をつなぐ。Isaac側で接触を解く場合は、単体PhysXで確認した**子コライダーだけを更新する方式**を、把持力・刻み幅の対照つきで再検証する。[移植の合否基準](docs/isaac-sim-6.2.md) ・ [追加実測と再現コマンド](docs/advanced-validation.md) ・ [共通ソルバー比較](docs/solver-matrix.md) ・ [オリジナルのアルミ円柱試験](docs/aluminum-run.md)
 
-[クリップの元データと再生成手順](docs/dashboard-media.md)
+## 資料マップ
+
+![まず結果、方法と根拠、再現コード、Isaac Simへの移植。docsは解説、resultsは計測、benchmarksは実行コード、assetsは入力モデル。](media/site/reading-map.svg)
+
+| 知りたいこと | 資料 |
+|:---|:---|
+| どんな比較をした？ | [検証手順と判定](docs/verification-protocol.md) |
+| 数字の根拠・映像の元データは？ | [追加実測](docs/advanced-validation.md) · [映像の再生成](docs/dashboard-media.md) |
+| 同じ条件で試せる？ | [ソルバー比較と実行](docs/solver-matrix.md) · [入力モデル](assets/) · [再現コード](benchmarks/) |
+| 次に何を確かめる？ | [Isaac Sim 6.2への移植](docs/isaac-sim-6.2.md) |
+
+[ファイルの役割と資料の総目次](docs/index.md) · [ローカル閲覧用ダッシュボード](site/README.md)
 
 <details>
 <summary>セットアップ・操作・鋼ビレットの既存ガイド</summary>
@@ -108,3 +133,4 @@ MUJOCO_GL=egl python render_thermal.py --seconds 30 --output runs/billet-thermal
 左の3Dはビレットの体積平均温度、右は爪間方向の接触帯と周辺の温度（2列の計算モデル）を、同じ固定の°Cスケールで表示します。爪はそれぞれモデル内の代表温度。局所の3次元温度場ではなく、灰色の輪郭や離れて見える隙間も寸法測定には使えません。`--case open_thermal` では同じ把持動作で接触熱伝達だけを止め、爪への熱移動が0になることを確認できます。これは実測による温度精度の検証ではありません。
 
 </details>
+
