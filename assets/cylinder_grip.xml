@@ -1,0 +1,99 @@
+<mujoco model="Aluminium cylinder | Cartesian gripper, smooth steel jaws">
+  <!-- Nominal 40 mm diameter x 100 mm horizontal cylinder. cylinder_mechanical.py
+       parameterises the billet, places the carriage and commands this rig. -->
+  <compiler angle="radian" inertiafromgeom="auto"/>
+  <option timestep="0.001" integrator="implicitfast" solver="Newton"
+          iterations="80" cone="elliptic" impratio="100" tolerance="1e-10">
+    <flag multiccd="enable"/>
+  </option>
+  <statistic center="0 0.065 0.120" extent="0.43"/>
+  <visual>
+    <global azimuth="115" elevation="-20" offwidth="1280" offheight="720"/>
+    <quality shadowsize="2048"/>
+    <headlight ambient=".45 .45 .45" diffuse=".38 .38 .38" specular=".10 .10 .10"/>
+  </visual>
+  <default>
+    <!-- Machine trim is visual: only jaws, billet and platen collide. -->
+    <geom type="box" contype="0" conaffinity="0" group="1" density="0" rgba=".20 .29 .36 1"/>
+    <default class="contact">
+      <geom group="0" friction=".18 .001 .0001" condim="3"
+            solref=".004 1" solimp=".995 .999 .0001 .5 2"/>
+    </default>
+    <default class="pad">
+      <geom group="0" contype="0" conaffinity="0" friction=".18 .001 .0001"
+            solref=".004 1" solimp=".995 .999 .0001 .5 2" rgba=".64 .70 .74 1"/>
+    </default>
+  </default>
+  <worldbody>
+    <light pos=".20 -.25 .7" dir="-.3 .36 -1" diffuse=".68 .66 .62" directional="true"/>
+    <camera name="overview" pos=".30 -.58 .36" xyaxes=".91 .414 0 -.14 .31 .94"/>
+    <camera name="grip" pos=".07 -.34 .18" xyaxes=".98 .20 0 -.047 .23 .97"/>
+    <!-- Analytic plane-cylinder support avoids spurious roll from generic
+         box-cylinder collision before grip. Plane collision extends beyond
+         the drawn tabletop, an intentional catch surface in the drop test. -->
+    <geom name="platen" class="contact" type="plane" size=".24 .28 .1" pos="0 .025 0"
+          contype="0" conaffinity="0" rgba=".43 .48 .51 1"/>
+    <geom name="base" size=".063 .05 .012" pos="0 .202 .012" rgba=".14 .21 .28 1"/>
+    <geom name="mast" size=".038 .024 .157" pos="0 .202 .181" rgba=".32 .40 .47 1"/>
+    <geom size=".005 .004 .144" pos="-.023 .174 .175" rgba=".8 .85 .85 1"/>
+    <geom size=".005 .004 .144" pos=".023 .174 .175" rgba=".8 .85 .85 1"/>
+    <geom size=".042 .030 .008" pos="0 .202 .342" rgba=".08 .59 .55 1"/>
+    <body name="lift" pos="0 0 .02" gravcomp="1">
+      <joint name="lift_z" type="slide" axis="0 0 1" range="-.01 .14"/>
+      <inertial pos="0 .148 .140" mass="3" diaginertia=".011 .004 .012"/>
+      <geom size=".049 .024 .028" pos="0 .156 .14" rgba=".09 .29 .36 1"/>
+      <body name="arm" gravcomp="1">
+        <joint name="reach_y" type="slide" axis="0 1 0" range="-.080 .020"/>
+        <inertial pos="0 .06 .11" mass="1.7" diaginertia=".009 .003 .009"/>
+        <geom size=".023 .112 .015" pos="0 .101 .140" rgba=".68 .75 .77 1"/>
+        <geom size=".024 .010 .0155" pos="0 .006 .140" rgba=".07 .64 .57 1"/>
+        <geom type="cylinder" size=".021 .021" pos="0 0 .107" rgba=".21 .29 .35 1"/>
+        <geom name="palm" size=".066 .024 .014" pos="0 0 .080" rgba=".11 .34 .42 1"/>
+        <geom size=".060 .002 .004" pos="0 -.025 .080" rgba=".42 .89 .80 1"/>
+        <body name="finger_left" pos="-.037 0 0" gravcomp="1">
+          <joint name="jaw_left" type="slide" axis="1 0 0" range="-.002 .019"/>
+          <inertial pos="0 0 .026" mass=".39" diaginertia=".00033 .00030 .000086"/>
+          <geom size=".014 .021 .007" pos="-.003 0 .060" rgba=".50 .60 .63 1"/>
+          <geom size=".006 .017 .034" pos="-.006 0 .026" rgba=".30 .41 .46 1"/>
+          <geom name="pad_left" class="pad" size=".004 .020 .015" pos=".001 0 0"/>
+        </body>
+        <body name="finger_right" pos=".037 0 0" gravcomp="1">
+          <joint name="jaw_right" type="slide" axis="-1 0 0" range="-.002 .019"/>
+          <inertial pos="0 0 .026" mass=".39" diaginertia=".00033 .00030 .000086"/>
+          <geom size=".014 .021 .007" pos=".003 0 .060" rgba=".50 .60 .63 1"/>
+          <geom size=".006 .017 .034" pos=".006 0 .026" rgba=".30 .41 .46 1"/>
+          <geom name="pad_right" class="pad" size=".004 .020 .015" pos="-.001 0 0"/>
+        </body>
+      </body>
+    </body>
+    <!-- The free cylinder has one exact, flat-ended collision surface.
+         Its length is local Y. The small dark end index is visual only. -->
+    <body name="billet" pos="0 0 .020">
+      <freejoint name="billet_free"/>
+      <geom name="billet_cylinder" class="contact" type="cylinder"
+            quat=".7071067811865476 -.7071067811865476 0 0" size=".02 .05"
+            mass=".3392920065876977" rgba=".82 .86 .89 1"/>
+      <geom name="roll_index" pos=".008 -.0501 0" size=".008 .0001 .0006"
+            rgba=".16 .22 .30 1"/>
+    </body>
+  </worldbody>
+  <!-- Pair friction entries are tangent 1, tangent 2, torsion, rolling 1/2.
+       condim=3 activates only isotropic sliding; no artificial rolling brake. -->
+  <contact>
+    <pair name="left_contact" geom1="pad_left" geom2="billet_cylinder"
+          condim="3" friction=".18 .18 0 0 0"
+          solref=".004 1" solimp=".995 .999 .0001 .5 2"/>
+    <pair name="right_contact" geom1="pad_right" geom2="billet_cylinder"
+          condim="3" friction=".18 .18 0 0 0"
+          solref=".004 1" solimp=".995 .999 .0001 .5 2"/>
+    <pair name="support_contact" geom1="platen" geom2="billet_cylinder"
+          condim="3" friction=".25 .25 0 0 0"
+          solref=".004 1" solimp=".995 .999 .0001 .5 2"/>
+  </contact>
+  <actuator>
+    <position name="lift_cmd" joint="lift_z" kp="180000" kv="2100"/>
+    <position name="reach_cmd" joint="reach_y" kp="100000" kv="1100"/>
+    <position name="close_left" joint="jaw_left" kp="90000" kv="380"/>
+    <position name="close_right" joint="jaw_right" kp="90000" kv="380"/>
+  </actuator>
+</mujoco>

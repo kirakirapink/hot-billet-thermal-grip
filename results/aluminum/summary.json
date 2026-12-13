@@ -1,0 +1,136 @@
+{
+  "config": {
+    "diameter_m": 0.04,
+    "length_m": 0.1,
+    "density_kg_m3": 2700.0,
+    "initial_c": 500.0,
+    "ambient_c": 25.0,
+    "jaw_initial_c": null,
+    "cp_j_kgk": 1200.0,
+    "k_w_mk": 215.0,
+    "alpha_per_k": 3e-05,
+    "rings": 8,
+    "sectors": 32,
+    "convection_w_m2k": 15.0,
+    "emissivity": 0.3,
+    "jaw_capacity_j_k": 250.0,
+    "jaw_air_area_m2": 0.008,
+    "jaw_emissivity": 0.6,
+    "overlap_m": 0.04,
+    "effective_modulus_pa": 22000000000.0,
+    "pressure_cap_pa": 10000000.0,
+    "asperity_hardness_pa": 60000000.0,
+    "contact_enabled": true,
+    "h_ref_w_m2k": 5000.0,
+    "pressure_ref_pa": 1000000.0,
+    "pressure_exponent": 0.65,
+    "h_max_w_m2k": 50000.0
+  },
+  "runs": [
+    {
+      "case": "stable",
+      "friction": 0.18,
+      "closure_overtravel_um": 500.0,
+      "offset_mm": 0.2,
+      "tilt_deg": 0.17,
+      "feedback": true,
+      "duration_s": 90.00000000006568,
+      "lifted": true,
+      "dropped": false,
+      "first_slip": null,
+      "drop": null,
+      "max_billet_z_mm": 99.97030454213072,
+      "final_billet_z_mm": 99.64457204034352,
+      "final_support_n": 0.0,
+      "landed_after_drop": false,
+      "final_grip_n": [
+        42.56265784218755,
+        42.562655340754716
+      ],
+      "weight_n": 3.3284545846253146,
+      "min_friction_margin_after_lift_n": 11.994101788304294,
+      "mean_c": 459.4241338790898,
+      "center_c": 459.6917234188369,
+      "final_diameter_shrink_um": 48.691039345092335,
+      "contact_energy_j": [
+        35.36691154882394,
+        34.334187317815186
+      ],
+      "max_energy_error_j": 3.5652192309498787e-10
+    },
+    {
+      "case": "marginal_fixed",
+      "friction": 0.18,
+      "closure_overtravel_um": 114.99999999999999,
+      "offset_mm": 0.2,
+      "tilt_deg": 0.17,
+      "feedback": false,
+      "duration_s": 90.00000000006568,
+      "lifted": true,
+      "dropped": false,
+      "first_slip": null,
+      "drop": null,
+      "max_billet_z_mm": 99.91935238010491,
+      "final_billet_z_mm": 99.90359562010586,
+      "final_support_n": 0.0,
+      "landed_after_drop": false,
+      "final_grip_n": [
+        10.268177035223214,
+        10.268183903786277
+      ],
+      "weight_n": 3.3284545846253146,
+      "min_friction_margin_after_lift_n": 0.3680903843963934,
+      "mean_c": 459.5278991948238,
+      "center_c": 459.79382351781555,
+      "final_diameter_shrink_um": 48.56652096621339,
+      "contact_energy_j": [
+        9.377860652497002,
+        9.377857094816937
+      ],
+      "max_energy_error_j": 2.764863893389702e-10
+    },
+    {
+      "case": "marginal_shrink",
+      "friction": 0.18,
+      "closure_overtravel_um": 114.99999999999999,
+      "offset_mm": 0.2,
+      "tilt_deg": 0.17,
+      "feedback": true,
+      "duration_s": 90.00000000006568,
+      "lifted": true,
+      "dropped": true,
+      "first_slip": {
+        "time_s": 42.352999999991994,
+        "diameter_shrink_um": 23.721624337729175,
+        "margin_n": -0.16346521537761083,
+        "left_n": 8.790953774670749,
+        "right_n": 8.792320498927609
+      },
+      "drop": {
+        "time_s": 42.50399999999164,
+        "diameter_shrink_um": 23.80817548409464,
+        "margin_n": -3.3284545846253146
+      },
+      "max_billet_z_mm": 99.91816875118984,
+      "final_billet_z_mm": 19.975345143213424,
+      "final_support_n": 3.328457410618788,
+      "landed_after_drop": true,
+      "final_grip_n": [
+        0.0,
+        0.0
+      ],
+      "weight_n": 3.3284545846253146,
+      "min_friction_margin_after_lift_n": -3.3284545846253146,
+      "mean_c": 459.5590350334862,
+      "center_c": 459.8243138978174,
+      "final_diameter_shrink_um": 48.52915795981794,
+      "contact_energy_j": [
+        2.0308919164799266,
+        2.030858402212714
+      ],
+      "max_energy_error_j": 6.730260793119669e-10
+    }
+  ],
+  "sample_s": 0.02,
+  "thermal_stride": 20
+}
