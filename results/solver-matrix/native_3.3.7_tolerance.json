@@ -1,0 +1,21 @@
+{
+  "backend": "native-mujoco",
+  "version": "3.3.7",
+  "fixture": "115 \u00b5m overtravel each jaw, fixed diameter",
+  "measurements": [
+    {
+      "tolerance": 1e-10,
+      "z_mm": 99.91925987672201,
+      "peak_z_mm": 99.91935238010491,
+      "left_n": 10.269028549090095,
+      "right_n": 10.269035756379091
+    },
+    {
+      "tolerance": 1e-06,
+      "z_mm": 19.999604448685357,
+      "peak_z_mm": 49.733021499948734,
+      "left_n": 0.0,
+      "right_n": 0.0
+    }
+  ]
+}
